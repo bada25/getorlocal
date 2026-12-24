@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orlocal: know what's taking up space</title>
-<meta name="description" content="File search, storage explanations and cleanup you review first. Mac and Windows. Completely offline. $19.99 once.">
+<meta name="description" content="See what's taking up space on your PC and clean it up safely. Free scan on Windows, $19.99 once to clean up. No subscription. Completely offline.">
 <meta property="og:title" content="Orlocal">
 <meta property="og:description" content="Know what's taking up space. Find what you need. $19.99 once.">
 <meta name="theme-color" content="#000000">
@@ -35,6 +35,12 @@ button{font:inherit;color:inherit}
 .hero .sub{margin:0;font-size:19px;line-height:1.5;color:var(--muted);max-width:600px}
 .small{margin:0;font-size:13px;color:var(--faint)}
 .try{margin:16px 0 0;font-size:13px;font-weight:600}
+.pill-outline{background:none;color:#FFF;border:1px solid #48484A}
+.pill-outline:hover{border-color:#FFF}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.free-only{display:none}
+body.win .free-only{display:inline-block}
+body.win .paid-only{display:none}
 .demo-wrap{margin-bottom:28px;width:768px;max-width:calc(100vw - 48px);border-radius:14px;border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 100px rgba(255,255,255,.07)}
 .demo-scale{width:960px;height:600px;transform-origin:top left}
 footer{border-top:1px solid var(--line)}
@@ -122,21 +128,27 @@ footer{border-top:1px solid var(--line)}
       <button class="link-btn" data-panel="how">How it works</button>
       <button class="link-btn" data-panel="privacy">Privacy</button>
       <button class="link-btn" data-panel="faq">FAQ</button>
-      <button class="pill pill-white buy" style="margin-left:8px;font-size:14px;font-weight:600;padding:12px 20px">Buy for $19.99</button>
+      <a class="pill pill-white free-only" href="download/windows/" style="margin-left:8px;font-size:14px;font-weight:600;padding:12px 20px">Download free</a>
+      <button class="pill pill-white buy paid-only" style="margin-left:8px;font-size:14px;font-weight:600;padding:12px 20px">Buy for $19.99</button>
     </div>
   </nav>
   <main class="hero">
     <p class="eyebrow">For Mac and Windows</p>
     <h1>Know what's taking up space. Find what you need.</h1>
     <p class="sub">File search, storage explanations and cleanup you review first. Completely offline.</p>
-    <button class="pill pill-white buy" style="margin-top:6px;font-size:18px;padding:17px 38px">Buy for $19.99</button>
-    <p class="small">Pay once. No account. Free updates. Download link and key sent by email.</p>
+    <div class="ctas">
+      <a class="pill pill-white free-only" href="download/windows/" style="font-size:18px;padding:17px 38px">Download free for Windows</a>
+      <button class="pill pill-white buy paid-only" style="font-size:18px;padding:17px 38px">Buy for $19.99</button>
+      <button class="pill pill-outline buy free-only" style="font-size:18px;padding:16px 30px">Buy for $19.99</button>
+    </div>
+    <p class="small free-only">Scanning and search are free. Clean up for $19.99 once. No subscription, no account.</p>
+    <p class="small paid-only">Pay once. No account. Free updates. Download link and key sent by email.</p>
     <p class="try">Try it right here. Follow the steps.</p>
     <div class="demo-wrap" id="demoWrap"><div class="demo-scale" id="demoScale"><div class="app" id="app"></div></div></div>
   </main>
   <footer><div class="foot">
     <p class="small" style="font-size:12px">© 2026 Orlocal</p>
-    <div><a href="terms.html">Terms</a><a href="privacy.html">Privacy policy</a></div>
+    <div><a href="help/">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy policy</a></div>
   </div></footer>
 </div>
 
@@ -176,8 +188,11 @@ footer{border-top:1px solid var(--line)}
 const WHOP_CHECKOUT_URL = 'https://whop.com/checkout/plan_s2iqpNPsjqxcv';
 const SUPPORT_EMAIL = 'support@getorlocal.com';
 // The demo talks about the visitor's own computer: "Your PC" on Windows, "Your Mac" everywhere else
-const ON_WINDOWS = /Windows/i.test(navigator.userAgent);
+const ON_WINDOWS = /Windows/i.test(navigator.userAgent) || location.hash === '#windows';
 const COMPUTER = ON_WINDOWS ? 'PC' : 'Mac';
+// Windows has the free scan version: download first, buy the key inside the app.
+// Mac keeps buy first until its free version is out.
+if (ON_WINDOWS) document.body.classList.add('win');
 
 // ---------- Who sees the short phone screen ----------
 // Visitors from TikTok, Instagram or Facebook (in-app browser, the page they came from, or a ?ref / ?src link)
@@ -215,6 +230,7 @@ const PANELS = {
     ['No account', 'There is nothing to sign up for. Your license key works offline.'],
     ['No tracking', 'No analytics and no data collection inside the app.']]],
   faq: ['Questions', [
+    ['Is Orlocal free?', 'On Windows, scanning, search and seeing what takes up space are free. Cleaning up, deleting and moving files needs a license: $19.99 once, with free updates.'],
     ['How do I get the app after paying?', 'Right after checkout we email you the download link and your license key. Open the email on your computer, install, paste the key.'],
     ['Will it delete something I need?', 'Nothing is removed until you review it, and removed files can be restored for 30 days.'],
     ['Which computers does it work on?', 'Mac with macOS 13 or newer, and Windows 10 and 11.']]]
