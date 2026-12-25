@@ -307,6 +307,15 @@ function openCheckout() {
   location.href = url.toString();
 }
 document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', openCheckout));
+// The app's Buy button opens getorlocal.com/?from=app: that visitor already has the app, so go straight to checkout.
+// Keep the ambassador code saved from their first visit so the sale is still credited.
+if (params.get('from') === 'app') {
+  let saved = ref;
+  if (!saved) { try { saved = localStorage.getItem('orlocal_ref') || ''; } catch (e) {} }
+  const url = new URL(WHOP_CHECKOUT_URL);
+  if (saved) url.searchParams.set('a', saved.replace(/[^\w.\-]/g, '').slice(0, 40));
+  location.replace(url.toString());
+}
 
 // ---------- Demo scale ----------
 function fitDemo() {
