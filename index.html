@@ -41,6 +41,16 @@ button{font:inherit;color:inherit}
 .free-only{display:none}
 body.win .free-only{display:inline-block}
 body.win .paid-only{display:none}
+/* On a phone the free scan can't run, so the main button sends the download page to their PC */
+.send-only{display:none}
+body.on-phone .send-only{display:block}
+body.on-phone .paid-only{display:none}
+body.on-phone .ctas{display:none}
+.send{width:100%;max-width:420px;margin:6px auto 0}
+.send .pill{display:block;width:100%;font-size:18px;padding:17px 24px}
+.send-row{display:flex;gap:8px;margin-top:8px}
+.send-row .pill{flex:1;font-size:15px;padding:13px 10px;text-align:center}
+.send .small{margin-top:12px}
 .demo-wrap{margin-bottom:28px;width:768px;max-width:calc(100vw - 48px);border-radius:14px;border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 100px rgba(255,255,255,.07)}
 .demo-scale{width:960px;height:600px;transform-origin:top left}
 footer{border-top:1px solid var(--line)}
@@ -141,6 +151,15 @@ footer{border-top:1px solid var(--line)}
       <button class="pill pill-white buy paid-only" style="font-size:18px;padding:17px 38px">Buy for $19.99</button>
       <button class="pill pill-outline buy free-only" style="font-size:18px;padding:16px 30px">Buy for $19.99</button>
     </div>
+    <div class="send send-only">
+      <button class="pill pill-white" id="sendPc">Send free scan to my PC</button>
+      <div class="send-row">
+        <a class="pill pill-outline" id="sendMail" href="#">Email it to me</a>
+        <button class="pill pill-outline" id="sendCopy">Copy link</button>
+      </div>
+      <p class="small" id="sendNote" role="status">Orlocal runs on your computer. Open the link there to scan it for free. Windows 10 and 11. Clean up is $19.99 once.</p>
+      <p class="small">On a Mac? <button class="buy" style="background:none;border:none;padding:0;text-decoration:underline;cursor:pointer">Buy for $19.99</button></p>
+    </div>
     <p class="small free-only">Scanning and search are free. Clean up for $19.99 once. No subscription, no account.</p>
     <p class="small paid-only">Pay once. No account. Free updates. Download link and key sent by email.</p>
     <p class="try">Try it right here. Follow the steps.</p>
@@ -217,6 +236,30 @@ if (ref) {
   try { localStorage.setItem('orlocal_ref', ref); } catch (e) {}
   const tag = document.getElementById('refTag');
   tag.textContent = 'From @' + ref; tag.hidden = false;
+}
+
+// ---------- Send the free scan to a PC (phones only) ----------
+// Most visitors from Instagram and TikTok are on a phone, where the app can't run.
+// The email is written on their own phone and goes to themselves. We never see the address.
+const ON_PHONE = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent) || location.hash === '#phone';
+if (ON_PHONE) {
+  document.body.classList.add('on-phone');
+  const link = 'https://getorlocal.com/download/windows/?utm_source=phone';
+  const note = document.getElementById('sendNote');
+  const counted = name => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: name, title: name, event: true }); };
+  const copy = () => navigator.clipboard.writeText(link)
+    .then(() => { note.textContent = 'Link copied. Paste it in a message to yourself and open it on your PC.'; })
+    .catch(() => { note.textContent = 'On your PC, go to getorlocal.com and press Download free.'; });
+  document.getElementById('sendMail').href = 'mailto:?subject=' + encodeURIComponent('Free scan for my PC')
+    + '&body=' + encodeURIComponent('Open this on your Windows PC to see what is taking up space:\n\n' + link);
+  document.getElementById('sendMail').addEventListener('click', () => counted('send-to-pc-email'));
+  document.getElementById('sendCopy').addEventListener('click', () => { counted('send-to-pc-copy'); copy(); });
+  document.getElementById('sendPc').addEventListener('click', () => {
+    counted('send-to-pc');
+    // Instagram's in-app browser may have no share sheet, so fall back to copying the link
+    if (navigator.share) navigator.share({ title: 'Orlocal free scan', url: link }).catch(e => { if (e.name !== 'AbortError') copy(); });
+    else copy();
+  });
 }
 
 // ---------- Panels ----------
