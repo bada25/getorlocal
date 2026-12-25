@@ -4,7 +4,7 @@ name: Tell search engines about changed pages
 on:
   push:
     branches: [main]
-    paths: ['**.html', 'sitemap.xml', '.github/workflows/indexnow.yml']
+    paths: ['**.html', '.github/workflows/indexnow.yml']
 permissions:
   contents: read
 jobs:
@@ -25,8 +25,8 @@ jobs:
           for url in $all; do
             file=${url#https://getorlocal.com/}
             case "$file" in ''|*/) file="${file}index.html";; esac
-            # A changed sitemap or a first run sends every page
-            if grep -qxF -e "$file" -e sitemap.xml -e .github/workflows/indexnow.yml <<< "$changed"; then urls+=("$url"); fi
+            # Changing this file sends every page
+            if grep -qxF -e "$file" -e .github/workflows/indexnow.yml <<< "$changed"; then urls+=("$url"); fi
           done
           if [ ${#urls[@]} -eq 0 ]; then echo "No listed page changed"; exit 0; fi
           # Give GitHub Pages time to publish, then make sure the key is live
