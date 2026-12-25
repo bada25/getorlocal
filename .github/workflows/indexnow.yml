@@ -1,0 +1,43 @@
+name: Tell search engines about changed pages
+# IndexNow (Bing, Yandex and others; Google doesn't use it). The key is public by design:
+# it only proves that whoever sends the list also controls the site.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', '.github/workflows/indexnow.yml']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Send the changed pages that are in the sitemap
+        env:
+          KEY: b7607d85a9e9eb54baad4d374a33f728
+        run: |
+          set -euo pipefail
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          all=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//')
+          urls=()
+          for url in $all; do
+            file=${url#https://getorlocal.com/}
+            case "$file" in ''|*/) file="${file}index.html";; esac
+            # A changed sitemap or a first run sends every page
+            if grep -qxF -e "$file" -e sitemap.xml -e .github/workflows/indexnow.yml <<< "$changed"; then urls+=("$url"); fi
+          done
+          if [ ${#urls[@]} -eq 0 ]; then echo "No listed page changed"; exit 0; fi
+          # Give GitHub Pages time to publish, then make sure the key is live
+          sleep 90
+          for i in $(seq 1 20); do
+            [ "$(curl -fsS "https://getorlocal.com/$KEY.txt" || true)" = "$KEY" ] && break
+            [ "$i" = 20 ] && { echo "Key file never went live"; exit 1; }
+            sleep 15
+          done
+          printf '%s\n' "${urls[@]}" | jq -Rn --arg key "$KEY" '{host:"getorlocal.com",key:$key,urlList:[inputs]}' > body.json
+          cat body.json
+          code=$(curl -sS -o reply.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+          echo "IndexNow answered $code"; cat reply.txt
+          case "$code" in 200|202) ;; *) exit 1;; esac
