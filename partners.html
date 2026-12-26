@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Orlocal and earn 30% of each sale | Orlocal</title>
+<meta name="description" content="Make a link with your free Whop username, share it, and earn 30% when someone buys Orlocal through it. How it works, when you get paid and the rules.">
+<link rel="canonical" href="https://getorlocal.com/partners.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orlocal">
+<meta property="og:title" content="Share Orlocal and earn 30% of each sale">
+<meta property="og:description" content="Make a link with your free Whop username, share it, and earn 30% when someone buys Orlocal through it. How it works, when you get paid and the rules.">
+<meta property="og:url" content="https://getorlocal.com/partners.html">
+<meta property="og:image" content="https://getorlocal.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}label{display:block;font-weight:600;margin:0 0 8px}.row{display:flex;gap:10px;flex-wrap:wrap}.row input{flex:1 1 220px;min-width:0;background:#1C1C1E;border:1px solid #2C2C2E;border-radius:12px;color:#FFF;font:inherit;padding:12px 14px}.row button{border:0;font:inherit;font-weight:600;cursor:pointer}#out{overflow-wrap:anywhere;margin:14px 0 0}</style>
+</head><body><div class="wrap">
+<div class="top"><a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="./">Download free</a></div>
+<h1>Share Orlocal and earn 30% of each sale</h1>
+<p class="updated">Updated December 2026. Free to join.</p>
+<p>Orlocal shows people what is filling their Mac or PC. The scan is free, and cleaning up costs $19.99 once. When someone buys through your link, you earn a 30% commission, about $6 a sale. Whop, the company that runs our checkout, tracks the sale and pays you.</p>
+<div class="cta" style="margin-top:24px"><label for="name">Your Whop username</label>
+<div class="row"><input id="name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="41" placeholder="yourname"><button class="buy" id="copy" type="button">Copy my link</button></div>
+<p id="out" aria-live="polite">Your link: https://getorlocal.com/?a=yourname</p>
+<p class="small">No Whop account yet? Make a free one at <a href="https://whop.com">whop.com</a>. The link has to use your exact username, or the sale can't be credited to you.</p></div>
+<h2>How it works</h2>
+<ol><li>Make your link above and share it.</li><li>People open it, see what Orlocal does and download the free scan.</li><li>If they buy, from this website or from the Buy button in the app, the checkout opens with your name on it.</li></ol>
+<p>On a phone, the button that sends the free scan to a computer keeps your name in the link too.</p>
+<h2>When a sale can't be credited</h2>
+<p>Orlocal has no tracking inside the app, so your name is remembered only by the browser your visitor used. If they download in one browser and buy in another, clear their browser data, or type getorlocal.com by hand, we can't tell that you sent them.</p>
+<h2>When do I get paid?</h2>
+<p>Whop usually holds a commission for 14 days after the sale, and sometimes up to 30. Then it shows in your Whop balance and you can withdraw it. If the buyer gets a refund or disputes the payment, the commission goes back. Whop explains it in its <a href="https://docs.whop.com/affiliates/be-an-affiliate">affiliate guide</a>.</p>
+<h2>The rules</h2>
+<ul><li>Tell people you earn a commission. In many countries the law requires it.</li><li>Say only what is true. Orlocal frees up space. It doesn't promise a faster computer, remove viruses or recover lost files.</li><li>No spam, no fake reviews, and don't pretend to be Orlocal.</li></ul>
+<h2>What can I show?</h2>
+<p>Your own scan is the best thing to show, with private file names covered. <a href="help/is-orlocal-safe.html">Is Orlocal safe?</a> has the plain facts, including why computers show a warning the first time.</p>
+<p>Questions? Write to <a href="mailto:support@getorlocal.com">support@getorlocal.com</a>.</p>
+<div class="foot"><a href="./">Home</a><a href="help/">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy policy</a></div>
+</div>
+<script>
+const nameBox = document.getElementById('name'), out = document.getElementById('out');
+// The same characters the home page accepts, so the link never loses part of the name
+const clean = () => nameBox.value.trim().replace(/^@/, '').replace(/[^\w.\-]/g, '').slice(0, 40);
+const linkFor = name => 'https://getorlocal.com/?a=' + name;
+nameBox.addEventListener('input', () => { out.textContent = 'Your link: ' + linkFor(clean() || 'yourname'); });
+document.getElementById('copy').addEventListener('click', () => {
+  const name = clean();
+  if (!name) { out.textContent = 'Type your Whop username first.'; nameBox.focus(); return; }
+  navigator.clipboard.writeText(linkFor(name))
+    .then(() => { out.textContent = 'Copied: ' + linkFor(name); })
+    .catch(() => { out.textContent = 'Copy this: ' + linkFor(name); });
+});
+</script>
+<script data-goatcounter="https://orlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
