@@ -301,6 +301,14 @@ document.getElementById('panelClose').addEventListener('click', closePanel);
 overlay.addEventListener('click', e => { if (e.target === overlay) closePanel(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
 
+// ---------- Count a press on Buy ----------
+// Sent by hand because the page is leaving for checkout, often before the counter script has loaded.
+function countBuy(name) {
+  if (location.hostname !== 'getorlocal.com') return;
+  const q = new URLSearchParams({ p: name, t: name, e: 'true', rnd: Math.random().toString(36).slice(2, 8) });
+  fetch('https://orlocal.goatcounter.com/count?' + q, { mode: 'no-cors', keepalive: true }).catch(() => {});
+}
+
 // ---------- Checkout (Whop) ----------
 // Whop credits the ambassador from the "a" code in the link.
 function openCheckout() {
@@ -313,6 +321,7 @@ function openCheckout() {
   }
   const url = new URL(WHOP_CHECKOUT_URL);
   if (ref) url.searchParams.set('a', ref);
+  countBuy('buy-from-site');
   location.href = url.toString();
 }
 document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', openCheckout));
@@ -323,6 +332,7 @@ if (params.get('from') === 'app') {
   if (!saved) { try { saved = localStorage.getItem('orlocal_ref') || ''; } catch (e) {} }
   const url = new URL(WHOP_CHECKOUT_URL);
   if (saved) url.searchParams.set('a', saved.replace(/[^\w.\-]/g, '').slice(0, 40));
+  countBuy('buy-from-app');
   location.replace(url.toString());
 }
 
