@@ -280,12 +280,14 @@ const PANELS = {
     ['3. Free up space', 'You choose what goes. Removed files wait 30 days in Quarantine so you can restore them, or free the space right away.']]],
   privacy: ['Privacy', [
     ['No internet', 'Orlocal never connects to the internet. Your files are never uploaded anywhere.'],
+    ['You can check it', 'On a Mac, Orlocal has no network permission, so macOS itself stops it from going online. On Windows, the app blocks every web request itself.', 'help/is-orlocal-safe.html', 'See how to check'],
     ['No account', 'There is nothing to sign up for. Your license key works offline.'],
     ['No tracking', 'No analytics and no data collection inside the app.']]],
   faq: ['Questions', [
     ['Is Orlocal free?', 'Scanning, search and seeing what takes up space are free. Cleaning up, deleting and moving files needs a license: $19.99 once, plus tax where it applies, with free updates.'],
     ['How do I get the app after paying?', 'Right after checkout we email you the download link and your license key. Open the email on your computer, install, paste the key.'],
     ['Will it delete something I need?', 'Nothing is removed until you review it, and removed files can be restored for 30 days.'],
+    ['Is it safe to install?', 'Your computer may show a warning the first time, because Orlocal is not in the paid signing programs of Apple and Microsoft yet.', 'help/is-orlocal-safe.html', 'Read why, and what Orlocal leaves alone'],
     ['Which computers does it work on?', 'Mac with macOS 13 or newer, and Windows 10 and 11.']]]
 };
 const overlay = document.getElementById('overlay');
@@ -293,7 +295,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 function openPanel(k) {
   const [title, items] = PANELS[k];
   document.getElementById('panelTitle').textContent = title;
-  document.getElementById('panelBody').innerHTML = items.map(([h, p]) => `<div class="item"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  document.getElementById('panelBody').innerHTML = items.map(([h, p, url, label]) => `<div class="item"><h3>${esc(h)}</h3><p>${esc(p)}${url ? ` <a href="${url}">${esc(label)}</a>` : ''}</p></div>`).join('');
   overlay.classList.add('open');
 }
 function closePanel() { overlay.classList.remove('open'); }
