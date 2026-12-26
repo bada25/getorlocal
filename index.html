@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orlocal: know what's taking up space</title>
-<meta name="description" content="See what's taking up space on your PC and clean it up safely. Free scan on Windows, $19.99 once to clean up. No subscription. Completely offline.">
+<meta name="description" content="See what's taking up space on your Mac or PC and clean it up safely. Free scan, $19.99 once to clean up. No subscription. Completely offline.">
 <link rel="canonical" href="https://getorlocal.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
 <meta property="og:title" content="Orlocal: know what's taking up space">
-<meta property="og:description" content="See what's taking up space on your PC and clean it up safely. Free scan on Windows, $19.99 once to clean up. No subscription.">
+<meta property="og:description" content="See what's taking up space on your Mac or PC and clean it up safely. Free scan, $19.99 once to clean up. No subscription.">
 <meta property="og:url" content="https://getorlocal.com/">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -46,13 +46,10 @@ button{font:inherit;color:inherit}
 .pill-outline{background:none;color:#FFF;border:1px solid #48484A}
 .pill-outline:hover{border-color:#FFF}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.free-only{display:none}
-body.win .free-only{display:inline-block}
-body.win .paid-only{display:none}
 /* On a phone the free scan can't run, so the main button sends the download page to their PC */
 .send-only{display:none}
 body.on-phone .send-only{display:block}
-body.on-phone .paid-only{display:none}
+body.on-phone .free-only{display:none}
 body.on-phone .ctas{display:none}
 .send{width:100%;max-width:420px;margin:6px auto 0}
 .send .pill{display:block;width:100%;font-size:18px;padding:17px 24px}
@@ -146,8 +143,7 @@ footer{border-top:1px solid var(--line)}
       <button class="link-btn" data-panel="how">How it works</button>
       <button class="link-btn" data-panel="privacy">Privacy</button>
       <button class="link-btn" data-panel="faq">FAQ</button>
-      <a class="pill pill-white free-only" href="download/windows/" style="margin-left:8px;font-size:14px;font-weight:600;padding:12px 20px">Download free</a>
-      <button class="pill pill-white buy paid-only" style="margin-left:8px;font-size:14px;font-weight:600;padding:12px 20px">Buy for $19.99</button>
+      <a class="pill pill-white free-only get" href="download/windows/" style="margin-left:8px;font-size:14px;font-weight:600;padding:12px 20px">Download free</a>
     </div>
   </nav>
   <main class="hero">
@@ -155,21 +151,20 @@ footer{border-top:1px solid var(--line)}
     <h1>Know what's taking up space. Find what you need.</h1>
     <p class="sub">File search, storage explanations and cleanup you review first. Completely offline.</p>
     <div class="ctas">
-      <a class="pill pill-white free-only" href="download/windows/" style="font-size:18px;padding:17px 38px">Download free for Windows</a>
-      <button class="pill pill-white buy paid-only" style="font-size:18px;padding:17px 38px">Buy for $19.99</button>
-      <button class="pill pill-outline buy free-only" style="font-size:18px;padding:16px 30px">Buy for $19.99</button>
+      <a class="pill pill-white get" id="getFree" href="download/windows/" style="font-size:18px;padding:17px 38px">Download free for Windows</a>
+      <button class="pill pill-outline buy" style="font-size:18px;padding:16px 30px">Buy for $19.99</button>
     </div>
     <div class="send send-only">
-      <button class="pill pill-white" id="sendPc">Send free scan to my PC</button>
+      <button class="pill pill-white" id="sendPc">Send free scan to my computer</button>
       <div class="send-row">
         <a class="pill pill-outline" id="sendMail" href="#">Email it to me</a>
         <button class="pill pill-outline" id="sendCopy">Copy link</button>
       </div>
-      <p class="small" id="sendNote" role="status">Orlocal runs on your computer. Open the link there to scan it for free. Windows 10 and 11. Clean up is $19.99 once, plus tax where it applies.</p>
-      <p class="small">On a Mac? <button class="buy" style="background:none;border:none;padding:0;text-decoration:underline;cursor:pointer">Buy for $19.99</button></p>
+      <p class="small" id="sendNote" role="status">Orlocal runs on your computer. Open the link there to scan it for free. Mac with macOS 13 or newer, Windows 10 and 11. Clean up is $19.99 once, plus tax where it applies.</p>
+      <p class="small">Already tried it? <button class="buy" style="background:none;border:none;padding:0;text-decoration:underline;cursor:pointer">Buy for $19.99</button></p>
     </div>
     <p class="small free-only">Scanning and search are free. Clean up for $19.99 once, plus tax where it applies. No subscription, no account.</p>
-    <p class="small paid-only">Pay once. No account. Free updates. Download link and key sent by email.</p>
+    <p class="small free-only"><a class="get-other" href="download/mac/">Download for Mac</a></p>
     <p class="try">Try it right here. Follow the steps.</p>
     <div class="demo-wrap" id="demoWrap"><div class="demo-scale" id="demoScale"><div class="app" id="app"></div></div></div>
   </main>
@@ -217,9 +212,15 @@ const SUPPORT_EMAIL = 'support@getorlocal.com';
 // The demo talks about the visitor's own computer: "Your PC" on Windows, "Your Mac" everywhere else
 const ON_WINDOWS = /Windows/i.test(navigator.userAgent) || location.hash === '#windows';
 const COMPUTER = ON_WINDOWS ? 'PC' : 'Mac';
-// Windows has the free scan version: download first, buy the key inside the app.
-// Mac keeps buy first until its free version is out.
-if (ON_WINDOWS) document.body.classList.add('win');
+// Scanning is free on both: download first, buy the key inside the app.
+// The buttons offer the visitor's own computer, and a small link offers the other one.
+const ON_MAC = /Macintosh/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1); // iPads say they're Macs
+if (ON_MAC || location.hash === '#mac') {
+  document.querySelectorAll('.get').forEach(a => { a.href = 'download/mac/'; });
+  document.getElementById('getFree').textContent = 'Download free for Mac';
+  const other = document.querySelector('.get-other');
+  other.href = 'download/windows/'; other.textContent = 'Download for Windows';
+}
 
 // ---------- Who sees the short phone screen ----------
 // Visitors from TikTok, Instagram or Facebook (in-app browser, the page they came from, or a ?ref / ?src link)
@@ -246,20 +247,20 @@ if (ref) {
   tag.textContent = 'From @' + ref; tag.hidden = false;
 }
 
-// ---------- Send the free scan to a PC (phones only) ----------
+// ---------- Send the free scan to a computer (phones and tablets only) ----------
 // Most visitors from Instagram and TikTok are on a phone, where the app can't run.
 // The email is written on their own phone and goes to themselves. We never see the address.
-const ON_PHONE = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent) || location.hash === '#phone';
+const ON_PHONE = /iPhone|iPod|iPad|Android|Windows Phone/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) || location.hash === '#phone';
 if (ON_PHONE) {
   document.body.classList.add('on-phone');
-  const link = 'https://getorlocal.com/download/windows/?utm_source=phone';
+  const link = 'https://getorlocal.com/?utm_source=phone';
   const note = document.getElementById('sendNote');
   const counted = name => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: name, title: name, event: true }); };
   const copy = () => navigator.clipboard.writeText(link)
-    .then(() => { note.textContent = 'Link copied. Paste it in a message to yourself and open it on your PC.'; })
-    .catch(() => { note.textContent = 'On your PC, go to getorlocal.com and press Download free.'; });
-  document.getElementById('sendMail').href = 'mailto:?subject=' + encodeURIComponent('Free scan for my PC')
-    + '&body=' + encodeURIComponent('Open this on your Windows PC to see what is taking up space:\n\n' + link);
+    .then(() => { note.textContent = 'Link copied. Paste it in a message to yourself and open it on your computer.'; })
+    .catch(() => { note.textContent = 'On your computer, go to getorlocal.com and press Download free.'; });
+  document.getElementById('sendMail').href = 'mailto:?subject=' + encodeURIComponent('Free scan for my computer')
+    + '&body=' + encodeURIComponent('Open this on your Mac or Windows PC to see what is taking up space:\n\n' + link);
   document.getElementById('sendMail').addEventListener('click', () => counted('send-to-pc-email'));
   document.getElementById('sendCopy').addEventListener('click', () => { counted('send-to-pc-copy'); copy(); });
   document.getElementById('sendPc').addEventListener('click', () => {
@@ -281,7 +282,7 @@ const PANELS = {
     ['No account', 'There is nothing to sign up for. Your license key works offline.'],
     ['No tracking', 'No analytics and no data collection inside the app.']]],
   faq: ['Questions', [
-    ['Is Orlocal free?', 'On Windows, scanning, search and seeing what takes up space are free. Cleaning up, deleting and moving files needs a license: $19.99 once, plus tax where it applies, with free updates.'],
+    ['Is Orlocal free?', 'Scanning, search and seeing what takes up space are free. Cleaning up, deleting and moving files needs a license: $19.99 once, plus tax where it applies, with free updates.'],
     ['How do I get the app after paying?', 'Right after checkout we email you the download link and your license key. Open the email on your computer, install, paste the key.'],
     ['Will it delete something I need?', 'Nothing is removed until you review it, and removed files can be restored for 30 days.'],
     ['Which computers does it work on?', 'Mac with macOS 13 or newer, and Windows 10 and 11.']]]
