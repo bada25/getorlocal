@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C drive full on Windows 11? How to find what is using the space | Orlocal</title>
-<meta name="description" content="Your C drive is full on Windows 10 or 11. Find what is taking the space and free it up safely, step by step.">
+<title>C drive full on Windows 11? What is using the space and how to clear it | Orlocal</title>
+<meta name="description" content="Find what is filling your C drive on Windows 10 or 11: the quick fixes, the hidden causes such as restore points, iPhone backups and OneDrive, and what to do when it fills up again.">
 <link rel="canonical" href="https://getorlocal.com/help/c-drive-full-windows-11.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
-<meta property="og:title" content="C drive full on Windows 11? How to find what is using the space">
-<meta property="og:description" content="Your C drive is full on Windows 10 or 11. Find what is taking the space and free it up safely, step by step.">
+<meta property="og:title" content="C drive full on Windows 11? What is using the space and how to clear it">
+<meta property="og:description" content="Find what is filling your C drive on Windows 10 or 11: the quick fixes, the hidden causes such as restore points, iPhone backups and OneDrive, and what to do when it fills up again.">
 <meta property="og:url" content="https://getorlocal.com/help/c-drive-full-windows-11.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,24 +15,45 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}h3{color:#FFF;font-size:17px;margin:24px 0 8px}code{overflow-wrap:anywhere}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
-<h1>C drive full on Windows 11? How to find what is using the space</h1>
+<h1>C drive full on Windows 11? What is using the space and how to clear it</h1>
 <p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
-<p>When the C drive fills up, Windows slows down, updates fail and apps stop saving. The space is almost always in a few places: your Downloads folder, videos and photos, extra copies of files, temporary files and apps you no longer use. Here is how to find each one.</p>
-<h2>1. Use Windows' own cleanup recommendations</h2>
-<ol><li>Open <b>Start &gt; Settings &gt; System &gt; Storage &gt; Cleanup recommendations</b>.</li><li>Look at each group: Temporary files, Large or unused files, Files synced to the cloud and Unused apps. Windows shows how much space each one frees.</li><li>Tick what you don't need and click <b>Clean up</b>.</li></ol>
-<p>If you upgraded Windows in the last 10 days, the list can include your previous Windows version. Removing it can't be undone, so leave it if you might want to go back.</p>
-<h2>2. Find the biggest files by hand</h2>
-<ol><li>Open <b>File Explorer</b> and go to Downloads, Videos, Pictures or Documents.</li><li>Click <b>View &gt; Details</b>.</li><li>Right click an empty spot and choose <b>Sort by &gt; Size</b>. The biggest files are now at the top.</li></ol>
-<p>Old app installers (<code>.exe</code> and <code>.msi</code> files) and zip files you already opened are usually safe to remove from Downloads. Screen recordings and phone videos are often the largest single files.</p>
-<p>Not sure about a folder such as WinSxS or Windows.old? See <a href="which-windows-folders-can-i-delete.html">which Windows folders are safe to delete</a>.</p>
-<h2>3. Empty the Recycle Bin</h2>
-<p>Deleted files still use space until the Recycle Bin is emptied. Right click the Recycle Bin on the desktop and choose <b>Empty Recycle Bin</b>.</p>
-<h2>4. Move what you want to keep</h2>
-<p>Videos and photo libraries you want to keep can go to an external drive. Select them in File Explorer, click <b>Cut</b>, open the drive and click <b>Paste</b>.</p>
-<p class="small">Steps based on Microsoft's guide, <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">Free up drive space in Windows</a>.</p>
+<p>When the C drive fills up, updates fail and apps can't save. Start with the quick fixes, then let Windows show you where the space went. If the numbers don't add up, the hidden causes further down are usually the reason.</p>
+<h2>If the drive is completely full right now</h2>
+<ol><li><b>Empty the Recycle Bin.</b> Right click it on the desktop and choose <b>Empty Recycle Bin</b>. Deleted files use space until you do.</li><li><b>Restart the PC.</b> Closing every app lets Windows remove temporary files that were in use.</li><li><b>Sort Downloads by size.</b> Open <b>File Explorer &gt; Downloads</b>, right click an empty spot and choose <b>Sort by &gt; Size</b>. Old app installers (<code>.exe</code> and <code>.msi</code>) and zip files you already unpacked can usually go.</li></ol>
+<h2>See what is using the space</h2>
+<ol><li>Open <b>Start &gt; Settings &gt; System &gt; Storage</b>.</li><li>Wait until the list has loaded, then click <b>Show more categories</b>.</li><li>Click the biggest ones to see what's inside.</li></ol>
+<table><thead><tr><th>If this is big</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Installed apps</td><td>Sort by size and uninstall games and apps you don't use.</td></tr>
+<tr><td>Temporary files</td><td>Tick what you don't need. Leave Downloads unticked unless you have checked it.</td></tr>
+<tr><td>Videos, Pictures, Documents</td><td><a href="find-large-files-windows-11.html">Find the largest files</a>, then delete or move them.</td></tr>
+<tr><td>System &amp; reserved</td><td>Mostly Windows itself. See restore points and hibernation below.</td></tr>
+<tr><td>Other</td><td>Files Windows couldn't sort. Often phone backups, game files and app data.</td></tr>
+</tbody></table>
+<h2>Let Windows suggest what to remove</h2>
+<p>On Windows 11, open <b>Settings &gt; System &gt; Storage &gt; Cleanup recommendations</b>. It lists temporary files, large or unused files, files that are also in the cloud and apps you don't use, with the space each one frees. Tick what you don't need and click <b>Clean up</b>.</p>
+<p>If you upgraded Windows in the last 10 days, the list can include your previous Windows version. Removing it can't be undone.</p>
+<h2>The hidden causes</h2>
+<h3>Restore points</h3>
+<p>Windows can keep copies of system files so you can go back after a bad update. They don't show up as normal files. Some Dell PCs had a problem that let them fill the whole drive.</p>
+<ol><li>Click <b>Start</b>, type <b>Create a restore point</b> and open it.</li><li>Pick drive C and click <b>Configure</b>.</li><li>Look at <b>Current Usage</b>. To set a limit, move <b>Max Usage</b> down to a few percent and click <b>OK</b>.</li></ol>
+<p>The <b>Delete</b> button there removes every restore point on that drive, so you can't go back to an earlier one.</p>
+<h3>iPhone and iPad backups</h3>
+<p>If you ever backed up a phone to this PC, the backup can be one of the biggest things on it. Press <b>Windows + R</b> and open <code>%USERPROFILE%\Apple\MobileSync\Backup</code>. If that doesn't open, try <code>%AppData%\Apple Computer\MobileSync\Backup</code>. Right click the folder inside and choose <b>Properties</b> to see its size.</p>
+<p>Delete backups in the Apple Devices app or iTunes, not by hand, and only when you have a newer one. A deleted backup can't be recovered.</p>
+<h3>OneDrive copies</h3>
+<p>Files in OneDrive can be online and on your PC at the same time. In File Explorer, right click a OneDrive file or folder and choose <b>Free up space</b>. It stays online and downloads again when you open it. Don't press Delete to save space, because that removes it from OneDrive too.</p>
+<h3>Hibernation and old Windows files</h3>
+<p>The hibernation file can be many gigabytes, and an old Windows version stays for 10 days after an upgrade. See <a href="which-windows-folders-can-i-delete.html">which Windows folders are safe to delete</a> before you touch anything in the Windows folder.</p>
+<h3>Extra copies</h3>
+<p>The same photo folder copied twice or a file downloaded three times adds up quietly. Here is <a href="find-duplicate-files-windows.html">how to find duplicate files</a> without an app.</p>
+<h2>It fills up again after I clean it</h2>
+<ul><li><b>Turn on Storage Sense</b> in <b>Settings &gt; System &gt; Storage</b>. It clears temporary files and the Recycle Bin for you. Check its settings for Downloads first.</li><li><b>Save new things somewhere else.</b> In <b>Advanced storage settings &gt; Where new content is saved</b>, pick another drive for videos, games or documents.</li><li><b>Move big folders out.</b> Here is <a href="move-files-to-external-drive-windows.html">how to move files to an external drive</a>.</li><li><b>Watch one number.</b> Write down the free space today and look again in a week. If gigabytes vanish while you do nothing, go through the hidden causes again and run a scan in <b>Windows Security</b>.</li></ul>
+<h2>What not to do</h2>
+<p>Don't delete folders inside <code>C:\Windows</code> or <code>Program Files</code> by hand, and don't trust an app that promises to double your space. If everything left is something you need, a bigger drive is the honest answer.</p>
+<p class="small">Sources: Microsoft on <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">freeing up space</a>, <a href="https://support.microsoft.com/en-us/windows/5bc98443-0711-8038-4621-6a18ddc904f2">storage settings</a> and <a href="https://support.microsoft.com/en-us/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e">OneDrive</a>, Dell on <a href="https://www.dell.com/support/kbdoc/en-ba/000129138/large-amounts-of-hard-drive-space-used-and-unaccounted-for-in-windows">restore points</a>, and Apple on <a href="https://support.apple.com/108809">phone backups</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
 <p>Orlocal scans your PC and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
 <img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
