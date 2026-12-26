@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Windows folders are safe to delete? A plain list | Orlocal</title>
+<meta name="description" content="System32, WinSxS, Installer, Windows.old, hiberfil.sys, Temp and AppData: which ones you can delete, which ones break Windows, and the safe way to get the space back.">
+<link rel="canonical" href="https://getorlocal.com/help/which-windows-folders-can-i-delete.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orlocal">
+<meta property="og:title" content="Which Windows folders are safe to delete? A plain list">
+<meta property="og:description" content="System32, WinSxS, Installer, Windows.old, hiberfil.sys, Temp and AppData: which ones you can delete, which ones break Windows, and the safe way to get the space back.">
+<meta property="og:url" content="https://getorlocal.com/help/which-windows-folders-can-i-delete.html">
+<meta property="og:image" content="https://getorlocal.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}@media(max-width:480px){table{font-size:14px}th,td{padding-right:8px}}</style>
+</head><body><div class="wrap">
+<div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../">Download free</a></div>
+<h1>Which Windows folders are safe to delete? A plain list</h1>
+<p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
+<p>The short rule: leave everything inside <code>C:\Windows</code> alone, and use Windows' own cleanup for the rest. The space you can safely get back is nearly always in your own folders and in a few leftovers that Windows can remove for you.</p>
+<table><thead><tr><th>Folder or file</th><th>Delete it?</th><th>What to do</th></tr></thead><tbody>
+<tr><td>System32</td><td><b>No</b></td><td>Leave it. Windows runs from it.</td></tr>
+<tr><td>WinSxS</td><td><b>No</b></td><td>Let Windows shrink it, see below.</td></tr>
+<tr><td>Windows\<wbr>Installer</td><td><b>No</b></td><td>Leave it. Apps need it to update and uninstall.</td></tr>
+<tr><td>Program Files</td><td><b>Not by hand</b></td><td>Uninstall the app in Settings.</td></tr>
+<tr><td>pagefile.sys</td><td><b>No</b></td><td>Leave it. Windows uses it as extra memory.</td></tr>
+<tr><td>hiberfil.sys</td><td><b>Not by hand</b></td><td>Turn hibernation off if you never use it.</td></tr>
+<tr><td>Windows.old</td><td><b>Yes, in Settings</b></td><td>Only if you won't go back to the old version.</td></tr>
+<tr><td>Temp</td><td><b>Yes</b></td><td>Close your apps first.</td></tr>
+<tr><td>AppData</td><td><b>Not the whole folder</b></td><td>It holds your app settings and data.</td></tr>
+<tr><td>Downloads</td><td><b>Yes</b></td><td>They are your own files. Check before you delete.</td></tr>
+</tbody></table>
+<h2>What happens if you delete System32?</h2>
+<p>Windows stops working. System32 holds the shared code, tools and drivers Windows runs on. Windows blocks a normal delete, but <a href="https://www.howtogeek.com/346997/what-is-the-system32-directory-and-why-you-shouldnt-delete-it/">How-To Geek forced it on a test PC</a>: menus and Task Manager broke first, then the PC couldn't start, automatic repair failed, and only reinstalling Windows fixed it. Anyone who tells you to delete it to speed up your PC is playing a trick on you.</p>
+<h2>WinSxS is huge. Can I delete it?</h2>
+<p>No. Microsoft warns that deleting it, or files in it, can leave a PC that won't start or update. It keeps parts of Windows and older versions of them in case an update has to be undone. Windows cleans it by itself. To do it now:</p>
+<ol><li>Click <b>Start</b>, type <code>cmd</code>, right click <b>Command Prompt</b> and choose <b>Run as administrator</b>.</li><li>Paste this and press Enter:<br><code>Dism.exe /online /Cleanup-Image /StartComponentCleanup</code></li><li>Wait until it finishes. It can take a while.</li></ol>
+<h2>What about the Windows\Installer folder?</h2>
+<p>Leave it, even when it takes many gigabytes. Everything can look fine after you delete it, until an app can't be updated, repaired or uninstalled. Microsoft says the missing files can't be copied from another PC, and that in some cases you may have to reinstall Windows.</p>
+<h2>Windows.old: yes, but let Windows do it</h2>
+<p>It appears after a big Windows upgrade and lets you go back. Windows removes it 10 days after the upgrade. To remove it sooner on Windows 11:</p>
+<ol><li>Open <b>Start &gt; Settings &gt; System &gt; Storage</b>.</li><li>Click <b>Temporary files</b>.</li><li>Tick <b>Previous version of Windows</b> and click <b>Remove files</b>.</li></ol>
+<p>This can't be undone. Afterwards you can't go back to the old version.</p>
+<h2>hiberfil.sys and pagefile.sys</h2>
+<p><b>hiberfil.sys</b> is where Windows saves its memory when the PC hibernates, so it can take many gigabytes. If you never hibernate, open Command Prompt as administrator and run <code>powercfg.exe /hibernate off</code>. To get it back, run the same line with <code>on</code>. On a laptop, think twice: hibernation protects open work when the battery runs out.</p>
+<p><b>pagefile.sys</b> is extra memory on the drive. Windows sets its size. Without it, apps can crash when memory runs out.</p>
+<h2>Temp: yes</h2>
+<p>Save your work and restart the PC. Then press <b>Windows + R</b>, type <code>%temp%</code> and press Enter. You can delete what's in there. If Windows says a file is in use, choose <b>Skip</b>. More ways are in <a href="delete-temporary-files-windows-11.html">how to delete temporary files</a>.</p>
+<h2>AppData and Program Files</h2>
+<p>AppData holds settings, saved games, browser profiles and sometimes the only copy of your data, so never delete the whole folder. To remove an app, open <b>Settings &gt; Apps &gt; Installed apps</b> (<b>Apps &amp; features</b> on Windows 10) and uninstall it there. Deleting its folder leaves pieces behind.</p>
+<h2>Where the space usually is</h2>
+<p>If the drive is full, start with your own files: <a href="clean-up-downloads-folder.html">Downloads</a>, <a href="find-large-files-windows-11.html">large videos</a> and <a href="find-duplicate-files-windows.html">extra copies</a>. They are safer to clean than anything in the Windows folder, because you know what they are.</p>
+<p class="small">Sources, all from Microsoft: <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder">WinSxS</a>, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/missing-windows-installer-cache">Windows\Installer</a>, <a href="https://support.microsoft.com/en-us/windows/delete-your-previous-version-of-windows-f8b26680-e083-c710-b757-7567d69dbb74">Windows.old</a>, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation">hibernation</a> and the <a href="https://learn.microsoft.com/windows/client-management/introduction-page-file">page file</a>.</p>
+<div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
+<p>Orlocal skips the Windows folder and Program Files when it looks for files. It scans your own files and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
+<img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
+<p><a class="buy" href="../download/windows/">Download free for Windows</a></p>
+<p class="small">Scanning and search are free. Cleaning up is $19.99 once, no subscription.</p></div>
+<div class="foot"><a href="../">Home</a><a href="./">Help</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy policy</a></div>
+</div>
+<script data-goatcounter="https://orlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
