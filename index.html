@@ -172,7 +172,7 @@ footer{border-top:1px solid var(--line)}
   </main>
   <footer><div class="foot">
     <p class="small" style="font-size:12px">© 2026 Orlocal</p>
-    <div><a href="help/">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy policy</a></div>
+    <div><a href="help/">Help</a><a href="partners.html">Earn 30%</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy policy</a></div>
   </div></footer>
 </div>
 
@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--line)}
   <button class="pill pill-white buy buy-big">Buy for $19.99</button>
   <p class="note">We email you the download link and key.<br>Open it on your computer.</p>
   <div class="phone-links"><button id="fullSite">See full site</button>
-    <button data-panel="faq">FAQ</button><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
+    <button data-panel="faq">FAQ</button><a href="partners.html">Earn 30%</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
   </div>
 </div>
 
@@ -255,7 +255,10 @@ if (ref) {
 const ON_PHONE = /iPhone|iPod|iPad|Android|Windows Phone/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) || location.hash === '#phone';
 if (ON_PHONE) {
   document.body.classList.add('on-phone');
-  const link = 'https://getorlocal.com/?utm_source=phone';
+  // Keep the partner's name so the sale is still credited after the switch to a computer
+  let partner = ref;
+  if (!partner) { try { partner = (localStorage.getItem('orlocal_ref') || '').replace(/[^\w.\-]/g, '').slice(0, 40); } catch (e) {} }
+  const link = 'https://getorlocal.com/?utm_source=phone' + (partner ? '&a=' + partner : '');
   const note = document.getElementById('sendNote');
   const counted = name => { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: name, title: name, event: true }); };
   const copy = () => navigator.clipboard.writeText(link)
