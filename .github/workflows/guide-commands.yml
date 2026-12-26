@@ -1,6 +1,7 @@
 name: Commands in the guides work
+# On pull requests only: a second run after merging tests nothing new, and Macs are scarce
 on:
-  push:
+  pull_request:
     paths: ['help/find-duplicate-files-*.html', '.github/tests/**', '.github/workflows/guide-commands.yml']
 permissions:
   contents: read
