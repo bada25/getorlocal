@@ -60,6 +60,15 @@ body.on-phone .ctas{display:none}
 .send .small{margin-top:12px}
 .demo-wrap{margin-bottom:28px;width:768px;max-width:calc(100vw - 48px);border-radius:14px;border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 100px rgba(255,255,255,.07)}
 .demo-scale{width:960px;height:600px;transform-origin:top left}
+/* Below the demo */
+.more{width:100%;max-width:1000px;margin:0 auto;padding:56px 24px 64px;display:flex;flex-direction:column;gap:64px}
+.more h2{margin:0 0 10px;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.more p{margin:0 0 12px;font-size:16px;line-height:1.55;color:var(--muted)}
+.feature{display:grid;grid-template-columns:2fr 3fr;gap:32px;align-items:center}
+.feature img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line2)}
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;margin-top:8px}
+.guides a{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4;text-decoration:none}
+.guides a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line)}
 .foot{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .foot a{font-size:12px;color:var(--faint);text-decoration:none;padding:8px 10px}
@@ -87,6 +96,9 @@ footer{border-top:1px solid var(--line)}
   .hero h1{font-size:36px}
   .hero .sub{font-size:16px}
   .demo-wrap{max-width:calc(100vw - 32px)}
+  .more{padding:32px 16px 48px;gap:48px}
+  .more h2{font-size:24px}
+  .feature,.guides{grid-template-columns:minmax(0,1fr)}
   body.social .phone{display:flex;min-height:100vh;min-height:100dvh;flex-direction:column;align-items:center;text-align:center;padding:56px 24px calc(24px + env(safe-area-inset-bottom));gap:18px}
 }
 .ref{background:var(--line);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:13px;color:#D1D1D6}
@@ -170,6 +182,32 @@ footer{border-top:1px solid var(--line)}
     <p class="try">Try it right here. Follow the steps.</p>
     <div class="demo-wrap" id="demoWrap"><div class="demo-scale" id="demoScale"><div class="app" id="app"></div></div></div>
   </main>
+  <section class="more">
+    <div class="feature">
+      <div>
+        <h2>See inside System Data on a Mac</h2>
+        <p>macOS shows one big number. Orlocal measures parts of it for you: app caches, video editing files, Xcode files and old iPhone backups.</p>
+        <p><a href="help/mac-storage-full.html">What System Data is</a></p>
+      </div>
+      <img src="img/orlocal-mac-inside.jpg" alt="Orlocal on a test Mac showing 1.16 GB of caches, video editing caches, Xcode files and an iPhone backup" width="884" height="618" loading="lazy">
+    </div>
+    <div>
+      <h2>Free guides</h2>
+      <p>Steps you can follow without any app.</p>
+      <div class="guides">
+        <a href="help/mac-storage-full.html">Mac storage full? What System Data is</a>
+        <a href="help/c-drive-full-windows-11.html">C drive full on Windows 11</a>
+        <a href="help/find-duplicate-files-mac.html">Find duplicate files on a Mac</a>
+        <a href="help/find-duplicate-files-windows.html">Find duplicate files on Windows</a>
+        <a href="help/mac-cleaner-without-subscription.html">Mac cleaners without a subscription</a>
+        <a href="help/pc-cleaner-without-subscription.html">PC cleaners without a subscription</a>
+        <a href="help/delete-zip-files-after-opening.html">Can you delete zip files after opening them?</a>
+        <a href="help/which-windows-folders-can-i-delete.html">Which Windows folders are safe to delete</a>
+        <a href="help/is-orlocal-safe.html">Is Orlocal safe?</a>
+        <a href="help/">All guides</a>
+      </div>
+    </div>
+  </section>
   <footer><div class="foot">
     <p class="small" style="font-size:12px">© 2026 Orlocal</p>
     <div><a href="help/">Help</a><a href="partners.html">Earn 30%</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy policy</a></div>
