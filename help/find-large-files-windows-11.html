@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to find large files on Windows 11 | Orlocal</title>
-<meta name="description" content="Find the biggest files on your PC with File Explorer search, then decide what to keep, move or delete.">
+<title>How to find the largest files on Windows 11, free and without an app | Orlocal</title>
+<meta name="description" content="One line you can paste lists the 25 biggest files on your PC, hidden ones too. It deletes nothing. Plus what files like hiberfil.sys are and which ones you can remove.">
 <link rel="canonical" href="https://getorlocal.com/help/find-large-files-windows-11.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
-<meta property="og:title" content="How to find large files on Windows 11">
-<meta property="og:description" content="Find the biggest files on your PC with File Explorer search, then decide what to keep, move or delete.">
+<meta property="og:title" content="How to find the largest files on Windows 11, free and without an app">
+<meta property="og:description" content="One line you can paste lists the 25 biggest files on your PC, hidden ones too. It deletes nothing. Plus what files like hiberfil.sys are and which ones you can remove.">
 <meta property="og:url" content="https://getorlocal.com/help/find-large-files-windows-11.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,20 +15,43 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}td code{font-size:13px;overflow-wrap:anywhere}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
-<h1>How to find large files on Windows 11</h1>
+<h1>How to find the largest files on Windows 11, free and without an app</h1>
 <p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
-<p>A few big files usually take more space than thousands of small ones. Videos, disk images, old backups and game installers are the usual suspects. File Explorer can find them for you.</p>
-<h2>1. Search by size</h2>
-<ol><li>Open <b>File Explorer</b> and click <b>This PC</b> to search the whole computer, or open one folder such as Downloads or Videos.</li><li>Click the search box at the top right and type one of these:<ul><li><code>size:large</code> for files from 128 MB to 1 GB</li><li><code>size:huge</code> for files from 1 GB to 4 GB</li><li><code>size:gigantic</code> for files over 4 GB</li></ul></li><li>Press <b>Enter</b> and wait for the search to finish. Searching all of This PC can take a few minutes.</li></ol>
-<h2>2. Sort the results</h2>
-<p>Click <b>View &gt; Details</b>, then click the <b>Size</b> column header so the biggest files sit at the top. Right click a file and choose <b>Open file location</b> to see where it lives.</p>
-<h2>3. Decide what to do with each file</h2>
-<ul><li><b>Keep it but move it</b>: videos and photo exports you want to keep can go to an external drive.</li><li><b>Delete it</b>: old installers (<code>.exe</code>, <code>.msi</code>, <code>.iso</code>) and zip files you already opened.</li><li><b>Leave it</b>: anything inside <code>C:\Windows</code> or <code>C:\Program Files</code>. Remove apps through <b>Settings &gt; Apps &gt; Installed apps</b> instead of deleting their files.</li></ul>
-<p>Deleted files go to the Recycle Bin first. Empty it to get the space back.</p>
-<p class="small">Steps based on Microsoft's guides, <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">Free up drive space in Windows</a> and <a href="https://support.microsoft.com/en-us/help/5000679">Manage drive space with Storage Sense</a>.</p>
+<p>A few big files often take more space than thousands of small ones: videos, disk images, phone backups and games. The line below lists the 25 biggest files in your user folder, biggest first, including files that Windows hides. It only makes a list. It deletes nothing and needs no download.</p>
+<h2>1. List the 25 biggest files</h2>
+<ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter:</li></ol>
+<pre id="command">Get-ChildItem "$HOME" -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 25 | ForEach-Object { "{0,8:N2} GB  {1}" -f ($_.Length / 1GB), $_.FullName }</pre>
+<p>Each row shows the size and where the file is. It can take a few minutes, and nothing appears until it is done.</p>
+<h3>To check the whole C drive or another drive</h3>
+<p>Change <code>$HOME</code> to <code>C:\</code> or <code>D:\</code> and keep the quotation marks. Folders you aren't allowed to open are skipped.</p>
+<h2>2. What the big files are, and what to do</h2>
+<table><thead><tr><th>File</th><th>What it is</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>.mp4</code> <code>.mov</code> <code>.mkv</code></td><td>Videos and screen recordings</td><td>Delete the ones you don't need, or <a href="move-files-to-external-drive-windows.html">move them to an external drive</a></td></tr>
+<tr><td><code>.iso</code> <code>.exe</code> <code>.msi</code> in Downloads</td><td>Installers</td><td>Usually safe to delete once the app is installed, if you can download them again</td></tr>
+<tr><td><code>.zip</code> <code>.rar</code> <code>.7z</code></td><td>Packed files</td><td>Delete <a href="delete-zip-files-after-opening.html">after you have unpacked them</a> and checked the result</td></tr>
+<tr><td>Files inside <code>MobileSync\Backup</code></td><td>An iPhone or iPad backup</td><td>Delete old ones in the Apple Devices app: <b>General &gt; Manage Backups</b>. A deleted backup can't be recovered</td></tr>
+<tr><td><code>.pst</code> <code>.ost</code></td><td>Outlook mail</td><td>Leave the file. Delete old mail with big attachments inside Outlook instead</td></tr>
+<tr><td><code>.vhdx</code></td><td>The disk of a virtual machine, often Linux on Windows or Docker</td><td>Leave it unless you want to lose everything inside that machine</td></tr>
+<tr><td><code>hiberfil.sys</code></td><td>Where Windows saves its memory when it hibernates</td><td>Never delete it by hand. See below</td></tr>
+<tr><td><code>pagefile.sys</code> <code>swapfile.sys</code></td><td>Extra memory for Windows</td><td>Leave it. Windows sets the size itself</td></tr></tbody></table>
+<p>Anything else in <code>C:\Windows</code>, <code>C:\Program Files</code> or <code>AppData</code> belongs to Windows or an app. To get that space back, remove the app in <b>Settings &gt; Apps &gt; Installed apps</b>. See <a href="which-windows-folders-can-i-delete.html">which Windows folders are safe to delete</a>.</p>
+<h3>Getting rid of hiberfil.sys</h3>
+<p>If you never use Hibernate, you can turn it off and Windows removes the file. Right click <b>Command Prompt</b> in Start, choose <b>Run as administrator</b> and type <code>powercfg.exe /hibernate off</code>. This also turns off Fast Startup, so your PC may start a little slower. On a laptop, think twice: Hibernate saves your open work when the battery runs out. To undo it, use <code>powercfg.exe /hibernate on</code>.</p>
+<h2>3. When no single file is big</h2>
+<p>Thousands of small files can fill a drive too. This line adds up each folder in your user folder, so you see which one to open next:</p>
+<pre id="command-folders">Get-ChildItem "$HOME" -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $sum = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; [pscustomobject]@{ Size = $sum; Name = $_.FullName } } | Sort-Object Size -Descending | ForEach-Object { "{0,8:N2} GB  {1}" -f ($_.Size / 1GB), $_.Name }</pre>
+<p>To go deeper, change <code>$HOME</code> at the start to a folder from the list, for example <code>$HOME\AppData\Local</code>.</p>
+<h2>4. Why the numbers can look too high</h2>
+<p>Files in OneDrive with a blue cloud icon are only online. They show their full size in both lists but take no space on your PC. Don't delete one to free space, because it also disappears from OneDrive on your other devices.</p>
+<h2>Without PowerShell</h2>
+<ol><li>Open <b>File Explorer</b>, then <b>This PC</b> or one folder such as Videos.</li><li>Click the search box at the top right, type <code>size:gigantic</code> and press Enter. That shows files over 4 GB. <code>size:huge</code> is 1 to 4 GB and <code>size:large</code> is 128 MB to 1 GB.</li><li>Choose <b>View &gt; Details</b> and click the <b>Size</b> column to put the biggest on top.</li></ol>
+<p>Hidden files stay out of this search unless you turn on <b>View &gt; Show &gt; Hidden items</b>, so it can miss some of the biggest ones.</p>
+<h2>After deleting</h2>
+<p>Most deleted files go to the Recycle Bin first, and the space comes back when you empty it. Very big files may skip it: Windows then asks if you want to delete them permanently, and you can't get them back after that.</p>
+<p class="small">We ran both lines in Windows PowerShell on a Windows test PC with made up files, including a hidden one and one with brackets in its name. Sources: Microsoft on <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation">turning hibernation off</a>, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file">the page file</a>, <a href="https://support.microsoft.com/en-us/outlook/reduce-the-size-of-your-mailbox-and-outlook-data-files-pst-and-ost">Outlook data files</a> and <a href="https://support.microsoft.com/help/62e8d748-7877-420f-b600-24b56562aa70">online files in OneDrive</a>, and Apple on <a href="https://support.apple.com/en-us/108809">iPhone backups</a>. Short on space in general? See <a href="c-drive-full-windows-11.html">what to do when the C drive is full</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
 <p>Orlocal scans your PC and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
 <img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
