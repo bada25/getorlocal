@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mac storage full? How to find what is using the space | Orlocal</title>
-<meta name="description" content="See what fills your Mac, find big files and folders in Finder, and clear them safely. Steps for macOS 13 and newer, with no extra app needed.">
+<title>Mac storage full? What System Data is and how to get space back | Orlocal</title>
+<meta name="description" content="Find what is filling your Mac: what System Data really holds, how to shrink it safely, and where snapshots, iPhone backups, caches and Xcode files hide.">
 <link rel="canonical" href="https://getorlocal.com/help/mac-storage-full.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
-<meta property="og:title" content="Mac storage full? How to find what is using the space">
-<meta property="og:description" content="See what fills your Mac, find big files and folders in Finder, and clear them safely. Steps for macOS 13 and newer, with no extra app needed.">
+<meta property="og:title" content="Mac storage full? What System Data is and how to get space back">
+<meta property="og:description" content="Find what is filling your Mac: what System Data really holds, how to shrink it safely, and where snapshots, iPhone backups, caches and Xcode files hide.">
 <meta property="og:url" content="https://getorlocal.com/help/mac-storage-full.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,25 +15,44 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}h3{color:#FFF;font-size:17px;margin:24px 0 8px}code{overflow-wrap:anywhere}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/mac/">Download free</a></div>
-<h1>Mac storage full? How to find what is using the space</h1>
+<h1>Mac storage full? What System Data is and how to get space back</h1>
 <p class="updated">Updated December 2026. Works on macOS 13 (Ventura) and newer.</p>
-<p>When a Mac runs low on space, a few big things usually explain most of it: videos, old downloads, phone backups, apps you stopped using, and the Trash. Start with the list your Mac already has, then look in Finder.</p>
-<h2>1. See what is using the space</h2>
-<ol><li>Open the <b>Apple menu</b> and choose <b>System Settings</b>.</li><li>Click <b>General</b>, then <b>Storage</b>. Give it a minute to add everything up.</li><li>Some rows, such as Applications and Documents, have a button that opens more details. Start with the biggest one.</li></ol>
-<h2>2. Empty the Trash</h2>
-<p>Files in the Trash still take up space until you empty it. Look through it first, then choose <b>Finder &gt; Empty Trash</b>. This can't be undone.</p>
-<h2>3. Find your biggest folders in Finder</h2>
+<p>When a Mac runs low on space, a few big things usually explain most of it: videos, old downloads, phone backups, apps you stopped using and the Trash. The rest often sits under a vague label called System Data. Here is how to find both.</p>
+<h2>If the Mac is completely full right now</h2>
+<ol><li><b>Empty the Trash.</b> Look through it first, then choose <b>Finder &gt; Empty Trash</b>. Files there use space until you do, and this can't be undone.</li><li><b>Sort Downloads by size.</b> Open it in Finder, choose <b>View &gt; as List</b> and click the <b>Size</b> column. Installers (.dmg and .pkg) and zip files you already opened can usually go.</li><li><b>Restart the Mac.</b> Some temporary files are only removed when apps close.</li></ol>
+<h2>See what is using the space</h2>
+<ol><li>Open the <b>Apple menu &gt; System Settings</b>.</li><li>Click <b>General</b>, then <b>Storage</b>. Give it a minute to add everything up.</li><li>Rows such as Applications and Documents have a button that opens more details. Start with the biggest one.</li></ol>
+<h2>What is System Data on a Mac?</h2>
+<p>It's the leftovers. Apple says it holds files from macOS and other apps that don't fit another category, and gives no list and no button to clear it. Howard Oakley, who writes about how macOS works, <a href="https://eclecticlight.co/2025/02/11/what-is-system-data-in-storage-settings/">calls it a ragbag</a> and found the numbers to be a rough guess: about half of his music was counted somewhere else. So a big number isn't a fault by itself. These are the usual parts:</p>
+<table><thead><tr><th>What hides there</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Time Machine snapshots</td><td>Usually wait a day. See below.</td></tr>
+<tr><td>App caches</td><td>Clear them in the app's own settings. Apps make them again.</td></tr>
+<tr><td>iPhone and iPad backups</td><td>Delete old ones in Finder.</td></tr>
+<tr><td>Video editing render files</td><td>Delete them from inside Final Cut Pro, Premiere or DaVinci Resolve.</td></tr>
+<tr><td>Xcode and other developer files</td><td>Clear build files if you make apps.</td></tr>
+</tbody></table>
+<h2>Shrink System Data safely</h2>
+<h3>1. Time Machine snapshots</h3>
+<p>If you use Time Machine, your Mac keeps hourly snapshots on its own drive for about 24 hours. They can hold on to files you just deleted, which is why space sometimes doesn't come back right away. macOS removes them by itself. To hurry it along:</p>
+<ol><li>Open <b>System Settings &gt; General &gt; Time Machine</b> and click <b>Options</b>.</li><li>Set <b>Backup Frequency</b> to <b>Manually</b> and click <b>Done</b>.</li><li>Wait a few minutes, then set it back. Don't skip this, or your backups stop.</li></ol>
+<h3>2. iPhone and iPad backups</h3>
+<ol><li>In Finder, choose <b>Go &gt; Go to Folder</b>, paste <code>~/Library/Application Support/MobileSync/Backup/</code> and press Return. Each folder there is one backup.</li><li>To delete one, connect the phone, select it in Finder, open <b>General</b> and click <b>Manage Backups</b>.</li><li>Right click the old backup and choose <b>Delete</b>. It can't be recovered, so keep the newest one.</li></ol>
+<h3>3. App caches</h3>
+<p>Caches are copies apps keep to load faster. They live in <code>~/Library/Caches</code>. macOS can remove them when it needs room. Browsers, Spotify and video apps have their own button to clear them, which is the safest way. Apple also says that starting in <a href="https://support.apple.com/en-us/102624">safe mode</a> and then restarting normally clears some system caches.</p>
+<h3>4. Video and Xcode files</h3>
+<p>Final Cut Pro, Premiere and DaVinci Resolve save render files that can grow past the videos themselves. Each app has a command to delete them and makes them again when needed. If you use Xcode, build files are in <code>~/Library/Developer/Xcode/DerivedData</code>, and Xcode rebuilds them too.</p>
+<h2>Find your biggest folders in Finder</h2>
 <ol><li>Open <b>Finder</b> and choose <b>Go &gt; Home</b>.</li><li>Choose <b>View &gt; as List</b>.</li><li>Choose <b>View &gt; Show View Options</b> and turn on <b>Calculate all sizes</b>, so folders show a size too.</li><li>Click the <b>Size</b> column to put the biggest first. Open the biggest folder and do the same there.</li></ol>
-<h2>4. Check the usual places</h2>
-<ul><li><b>Downloads.</b> Installers (.dmg and .pkg) and zip files you already opened are usually safe to remove.</li><li><b>iPhone and iPad backups.</b> Old backups kept on the Mac can be large. Only delete one if you have a newer backup.</li><li><b>Apps.</b> Remove the ones you no longer use.</li><li><b>Photos and videos.</b> You can move a big library to an external drive.</li></ul>
-<h2>5. What about System Data?</h2>
-<p>System Data is where macOS puts files that don't fit another category, such as caches and logs. macOS clears caches and logs that are safe to delete when it needs the space. Don't delete files from the System or Library folders by hand if you don't know what they are.</p>
-<p class="small">Sources: Apple Support, <a href="https://support.apple.com/en-us/102624">Free up storage space on Mac</a> and <a href="https://support.apple.com/guide/mac-help/optimize-storage-space-sysp4ee93ca4/mac">Optimize storage space on your Mac</a>. Looking for copies? See <a href="find-duplicate-files-mac.html">how to find duplicate files on a Mac</a>.</p>
+<p>Then remove apps you no longer use, move big video and photo libraries to an external drive, and look for <a href="find-duplicate-files-mac.html">duplicate files</a>.</p>
+<h2>What not to do</h2>
+<p>Don't delete files from the System or Library folders because they look big. Library also holds your mail, messages, passwords and app data. Be careful with commands from the internet that promise to wipe System Data, because one wrong character can remove your own files.</p>
+<p class="small">Sources: Apple Support on <a href="https://support.apple.com/en-us/102624">freeing up space</a>, <a href="https://support.apple.com/102154">Time Machine snapshots</a> and <a href="https://support.apple.com/108809">phone backups</a>, and The Eclectic Light Company on <a href="https://eclecticlight.co/2025/02/11/what-is-system-data-in-storage-settings/">System Data</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
-<p>Orlocal scans your Mac and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
+<p>Orlocal scans your Mac and shows what is taking up space: extra copies, old installers, zip files and big videos. A separate screen measures caches, video editing files, Xcode files, phone backups and apps, so you can see part of what macOS calls System Data. You review everything before anything moves, and removed files can be restored for 30 days. Cleared caches are gone for good, but apps make them again. Orlocal never connects to the internet.</p>
+<img src="../img/orlocal-mac-inside.jpg" alt="Orlocal on a Mac showing 1.16 GB of caches, video editing caches, Xcode files and an iPhone backup" width="884" height="618" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 8px"><p class="small">Orlocal on a test Mac, opened from the macOS and Apps part of the storage bar.</p>
 <p><a class="buy" href="../download/mac/">Download Orlocal free for Mac</a></p>
 <p class="small">Scanning and search are free. Cleaning up is $19.99 once, no subscription. macOS 13 or newer.</p></div>
 <div class="foot"><a href="../">Home</a><a href="./">Help</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy policy</a></div>
