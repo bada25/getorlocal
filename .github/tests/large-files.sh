@@ -25,5 +25,7 @@ if grep -q 'tiny note' /tmp/command.txt; then echo "Listed a tiny file"; exit 1;
 run "$1" command-folders
 grep -qE '^ *16\.50 GB .*\\Videos$' /tmp/command-folders.txt || { echo "Wrong folder total"; exit 1; }
 grep -qE '^ *0\.00 GB .*\\Small stuff$' /tmp/command-folders.txt || { echo "Small folder missing"; exit 1; }
+if grep -q "Local Settings" /tmp/command-folders.txt; then echo "Counted AppData twice through an old link"; exit 1; fi
+grep -q "AppData" /tmp/command-folders.txt || { echo "AppData missing"; exit 1; }
 [ "$before" = "$(list)" ] || { echo "Files changed"; exit 1; }
 echo "Both commands in $1 work"
