@@ -28,6 +28,10 @@
 <p>The scan for files skips the folders where your system and apps keep their own data, such as Windows and Program Files on a PC and Library on a Mac. It also skips the contents of code projects. App caches are listed separately, and you choose whether to clear them.</p>
 <h2>Does it send my files anywhere?</h2>
 <p>No. Orlocal never connects to the internet, and there is no account and no tracking in the app. The Buy button opens this website in your browser. More in the <a href="../privacy.html">privacy policy</a>.</p>
+<p>On a Mac you don't have to take our word for it. Orlocal runs in Apple's App Sandbox without the network permission, so macOS itself stops it from going online. To check, open Terminal and paste this line:</p>
+<p><code style="display:block;overflow-x:auto;white-space:nowrap;background:#111113;border:1px solid #2C2C2E;border-radius:10px;padding:12px 14px">codesign -d --entitlements - /Applications/Orlocal.app</code></p>
+<p>It lists every permission the app has. An app that may go online would show <b>com.apple.security.network.client</b>, and Orlocal's list doesn't have it.</p>
+<p>On Windows, the app blocks every web request itself, and we test each version by scanning, cleaning up and restoring files while watching for any address it tries.</p>
 <h2>What is free and what costs money?</h2>
 <p>Scanning, search and seeing what takes up space are free. Cleaning up, deleting and moving files needs a license, which is $19.99 once, plus tax where it applies. It isn't a subscription, and updates are free. You can use your key on the computers you personally own.</p>
 <h2>Why does my computer show a warning?</h2>
