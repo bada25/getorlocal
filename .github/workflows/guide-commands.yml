@@ -1,0 +1,20 @@
+name: Commands in the guides work
+on:
+  push:
+    paths: ['help/find-duplicate-files-*.html', '.github/tests/**', '.github/workflows/guide-commands.yml']
+permissions:
+  contents: read
+jobs:
+  duplicates:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, page: help/find-duplicate-files-mac.html }
+          - { os: windows-latest, page: help/find-duplicate-files-windows.html }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/tests/duplicates.sh ${{ matrix.page }}
+        shell: bash

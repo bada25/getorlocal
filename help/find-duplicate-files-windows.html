@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to find and delete duplicate files on Windows | Orlocal</title>
-<meta name="description" content="Windows has no built in duplicate finder. Here is how to spot extra copies of files by hand, and a faster way that checks the actual contents.">
+<title>How to find duplicate files on Windows, free and without an app | Orlocal</title>
+<meta name="description" content="One line you can paste into Windows lists every identical file in a folder, even with different names. It deletes nothing. Plus which copy to keep and where not to look.">
 <link rel="canonical" href="https://getorlocal.com/help/find-duplicate-files-windows.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
-<meta property="og:title" content="How to find and delete duplicate files on Windows">
-<meta property="og:description" content="Windows has no built in duplicate finder. Here is how to spot extra copies of files by hand, and a faster way that checks the actual contents.">
+<meta property="og:title" content="How to find duplicate files on Windows, free and without an app">
+<meta property="og:description" content="One line you can paste into Windows lists every identical file in a folder, even with different names. It deletes nothing. Plus which copy to keep and where not to look.">
 <meta property="og:url" content="https://getorlocal.com/help/find-duplicate-files-windows.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,20 +15,36 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
-<h1>How to find and delete duplicate files on Windows</h1>
+<h1>How to find duplicate files on Windows, free and without an app</h1>
 <p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
-<p>Windows has no built in tool that finds duplicate files. Extra copies pile up when the same photo is downloaded twice, a folder is copied as a backup, or a phone is imported more than once. Here is how to find them by hand.</p>
-<h2>1. Search for the names Windows and browsers give to copies</h2>
-<ol><li>Open <b>File Explorer</b> and go to the folder you want to check, such as Downloads or Pictures.</li><li>In the search box, type <code>- Copy</code>. Windows adds this to a file copied in the same folder.</li><li>Search again for <code>(1)</code> and <code>(2)</code>. Browsers add these when the same file is downloaded again.</li></ol>
-<h2>2. Sort by size to spot the same file twice</h2>
-<ol><li>Click <b>View &gt; Details</b>.</li><li>Right click an empty spot and choose <b>Sort by &gt; Size</b>.</li><li>Two files with the same size and a similar name are often the same file. Open both to check before deleting one.</li></ol>
-<h2>3. Be careful with what you delete</h2>
-<p>A file with the same name is not always the same file, and two files with different names can be identical. Always keep at least one copy, and delete into the Recycle Bin rather than for good, so you can get it back.</p>
+<p>Windows has no button that finds duplicate files, but it can do it with one line you paste. The line below compares what is inside the files, not their names, and only makes a list. It deletes nothing and needs no download.</p>
+<h2>1. List every identical file in a folder</h2>
+<ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter:</li></ol>
+<pre id="command">Get-ChildItem "$HOME\Downloads" -Recurse -File | Where-Object Length -gt 0 | Group-Object Length | Where-Object Count -gt 1 | ForEach-Object Group | Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 | ForEach-Object { $_.Group.Path; "" }</pre>
+<p>Files with the same contents are printed together, with an empty line between groups. If nothing is printed, there are no identical files in that folder. A folder with many big videos can take several minutes, because files of the same size are read from start to end.</p>
+<h3>To check another folder</h3>
+<p>Change <code>$HOME\Downloads</code> in the line. For example <code>$HOME\Pictures</code>, <code>$HOME\Documents</code> or <code>D:\Photos</code>. Keep the quotation marks.</p>
+<h2>2. What the line does</h2>
+<ul><li>It lists the files in the folder and in the folders inside it, and skips empty ones.</li><li>It keeps only files that have the same size as another file. Files of different sizes can't be identical.</li><li>It works out a fingerprint of what is inside each one with <code>Get-FileHash</code>, a tool that comes with Windows. The name of a file doesn't change its fingerprint.</li><li>It shows the files whose fingerprints match.</li></ul>
+<p>So <code>holiday.jpg</code> and <code>IMG_2041.jpg</code> are found when they are the same picture, and two different files that are both called <code>invoice.pdf</code> are not.</p>
+<h2>3. Pick which copy to keep</h2>
+<table><thead><tr><th>Keep</th><th>Let go</th></tr></thead><tbody>
+<tr><td>The one in the folder where you would look for it</td><td>The one in Downloads or on the Desktop</td></tr>
+<tr><td>The one with the clear name</td><td>The one ending in <code>(1)</code> or <code>- Copy</code></td></tr>
+<tr><td>The one your backup covers</td><td>The one it doesn't</td></tr></tbody></table>
+<p>Open the file once before you decide. Then delete the extra copy in File Explorer, so it goes to the Recycle Bin and you can get it back. The space is free after you empty the Recycle Bin.</p>
+<h2>4. Where not to look for duplicates</h2>
+<ul><li><b>Windows, Program Files and AppData.</b> Apps keep their own copy of the same file on purpose. Deleting one can break an app. See <a href="which-windows-folders-can-i-delete.html">which Windows folders are safe to delete</a>.</li><li><b>OneDrive folders with blue cloud icons.</b> Those files are only online and take no space on your PC. Reading them makes Windows download them, and deleting one deletes it from OneDrive on all your devices.</li><li><b>Your backup drive.</b> A second copy there is the point of a backup.</li></ul>
+<h2>Without PowerShell</h2>
+<p>In File Explorer, open the folder and search for <code>- Copy</code>, then for <code>(1)</code>. Windows and browsers add these to the names of copies. Then choose <b>View &gt; Details</b> and sort by <b>Size</b>: files with exactly the same size next to each other are worth opening. This misses copies with other names.</p>
+<h2>Photos that look the same but aren't identical</h2>
+<p>A photo sent through a chat app is often made smaller on the way, so it is a different file from the original even though it looks the same. The line above doesn't list it. Compare the sizes and keep the bigger one, which is usually the original.</p>
+<p class="small">We ran this line in Windows PowerShell on a Windows test PC with made up files: identical files with different names, files with spaces and brackets in the name, and different files of the same size. Sources: Microsoft on <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">Get-FileHash</a> and <a href="https://support.microsoft.com/help/62e8d748-7877-420f-b600-24b56562aa70">online files in OneDrive</a>. Short on space in general? See <a href="c-drive-full-windows-11.html">what to do when the C drive is full</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
-<p>Orlocal scans your PC and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
+<p>Orlocal finds identical photos, videos, documents, music, installers and zip files in your own folders by what is inside them, suggests which copy to keep, and shows them next to big videos, old installers and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
 <img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
 <p><a class="buy" href="../download/windows/">Download Orlocal free for Windows</a></p>
 <p class="small">Scanning and search are free. Cleaning up is $19.99 once, no subscription.</p></div>
