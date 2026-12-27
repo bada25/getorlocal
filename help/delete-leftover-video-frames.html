@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and delete leftover video frames on Windows and Mac | Orlocal</title>
+<meta name="description" content="AI video tools can leave thousands of numbered pictures behind. How to find those frame folders with one free line on Windows or Mac, and check they are safe to delete.">
+<link rel="canonical" href="https://getorlocal.com/help/delete-leftover-video-frames.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orlocal">
+<meta property="og:title" content="Find and delete leftover video frames on Windows and Mac">
+<meta property="og:description" content="AI video tools can leave thousands of numbered pictures behind. How to find those frame folders with one free line on Windows or Mac, and check they are safe to delete.">
+<meta property="og:url" content="https://getorlocal.com/help/delete-leftover-video-frames.html">
+<meta property="og:image" content="https://getorlocal.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}</style>
+</head><body><div class="wrap">
+<div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
+<h1>How to find and delete leftover video frames</h1>
+<p class="updated">Updated December 2026. For Windows 10 and 11, and macOS 13 (Ventura) and newer.</p>
+<p>Many AI video tools and scripts take a video apart, save every frame as a picture, change the pictures, and put the video back together. The finished video is one file. The pictures often stay behind.</p>
+<p>They add up quickly. One minute of our own animated video, saved as PNG pictures at 1080 by 1920 and 30 frames a second, was 1,800 files and 1.94 GB. Ten minutes like that would be about 19 GB.</p>
+<h2>What leftover frames look like</h2>
+<ul><li>One folder with hundreds or thousands of pictures, all the same size in pixels.</li><li>Names that count up, such as <code>00001.png</code>, <code>frame_0001.jpg</code> or <code>scene1_0001.jpg</code>.</li><li>A folder called <code>frames</code>, <code>render</code>, <code>output</code> or <code>temp</code>, often inside the project you made the video in.</li></ul>
+<h2>Find them on Windows</h2>
+<p>Click <b>Start</b>, type <code>powershell</code>, open <b>Windows PowerShell</b> and paste this line. It lists every folder in your user folder that holds 100 pictures or more, fullest first. It deletes nothing.</p>
+<pre id="command-windows">Get-ChildItem -LiteralPath $HOME -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in ".png", ".jpg", ".jpeg", ".webp" } | Group-Object DirectoryName | Where-Object Count -ge 100 | Sort-Object Count -Descending | ForEach-Object { "{0} pictures, {1:N1} GB: {2}" -f $_.Count, (($_.Group | Measure-Object Length -Sum).Sum / 1GB), $_.Name }</pre>
+<p>Give it a few minutes. If your videos are on another drive, change <code>$HOME</code> to that drive, for example <code>D:\</code>. Hidden folders such as AppData are left out.</p>
+<h2>Find them on a Mac</h2>
+<p>Open <b>Terminal</b> from Applications &gt; Utilities and paste this line. It also only makes a list.</p>
+<pre id="command-mac">find ~ \( -path ~/Library -o -name '*.photoslibrary' \) -prune -o -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -print 2>/dev/null | sed 's|/[^/]*$||' | sort | uniq -c | sort -rn | awk '$1 >= 100'</pre>
+<p>The number in front is how many pictures the folder holds. Your Mac may ask to let Terminal see your Desktop or Documents. To see how big a folder is, click it in Finder and press Command and I. The line skips your Library folder and your Photos library.</p>
+<h2>Check before you delete</h2>
+<p>These lists also show your real photo folders, so open each one and look.</p>
+<ul><li><b>Is the video finished?</b> Play the final file to the end first. If you still want to change it, the tool may need the frames.</li><li><b>Can you make them again?</b> If you still have the original video, you usually can. If the frames were changed by AI and the finished video is lost, they may be the only copy.</li><li><b>Are they really frames?</b> A time lapse, scanned pages, a wedding photographer's delivery and pictures you made with an image generator can also be numbered. Keep those.</li><li><b>Is it a collection for training or a website?</b> A code project can need its pictures. Leave folders called <code>dataset</code>, <code>public</code> or <code>assets</code> alone.</li></ul>
+<p>Then delete the folder of frames, not the project around it. It goes to the Recycle Bin or Trash, unless Windows says it is too big for that and offers to delete it for good. Empty the bin a few days later. The space comes back only then.</p>
+<h2>Stop them from piling up</h2>
+<ul><li>Look in your tool's settings for an option to delete temporary files or frames after export.</li><li>If an AI assistant writes your editing script, ask it to delete the frames once the video is finished and checked.</li><li>Keep each video in its own folder, so its frames are easy to find.</li></ul>
+<h2>Where Orlocal fits</h2>
+<p>Orlocal looks for folders full of numbered frames and shows them in one list, with a few sample pictures and the space each folder takes. It leaves out names that cameras use, such as <code>IMG_1234</code>. Seeing the list is free. With a key you can remove a folder's frames in one go, and restore them for 30 days.</p>
+<p>On Windows, version 1.1.10 and newer also looks inside code projects, where AI tools often work. There it lists only folders with 100 pictures or more where the folder or the pictures are named for frames, such as <code>frames</code> or <code>frame_0001.png</code>, and leaves alone frames that are saved in git.</p>
+<p>Its limits: the Mac app doesn't look inside code projects yet and misses names like <code>scene1_0001.jpg</code>. No app can know whether you're done with a video, so look before you remove.</p>
+<p class="small">We ran both lines on test computers with made up files. We make Orlocal. Found a mistake? Write to <a href="mailto:support@getorlocal.com">support@getorlocal.com</a>.</p>
+<div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
+<p>Orlocal lists folders of leftover video frames, extra copies, old installers and large files in your own folders. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
+<img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
+<p><a class="buy" href="../download/windows/">Download Orlocal free for Windows</a></p>
+<p><a href="../download/mac/">Download for Mac</a></p>
+<p class="small">Scanning and search are free. Cleaning up is $19.99 once, no subscription.</p></div>
+<div class="foot"><a href="../">Home</a><a href="./">Help</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy policy</a></div>
+</div>
+<script data-goatcounter="https://orlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

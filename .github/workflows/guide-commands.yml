@@ -1,8 +1,8 @@
-name: Commands in the duplicate file guides work
+name: Commands in the duplicate file and video frame guides work
 # On pull requests only: a second run after merging tests nothing new, and Macs are scarce
 on:
   pull_request:
-    paths: ['help/find-duplicate-files-*.html', '.github/tests/duplicates.sh', '.github/workflows/guide-commands.yml']
+    paths: ['help/find-duplicate-files-*.html', '.github/tests/duplicates.sh', 'help/delete-leftover-video-frames.html', '.github/tests/video-frames.sh', '.github/workflows/guide-commands.yml']
 permissions:
   contents: read
 jobs:
@@ -18,4 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash .github/tests/duplicates.sh ${{ matrix.page }}
+        shell: bash
+  video-frames:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/tests/video-frames.sh help/delete-leftover-video-frames.html
         shell: bash
