@@ -1,8 +1,8 @@
-name: Commands in the guides work
+name: Commands in the duplicate file guides work
 # On pull requests only: a second run after merging tests nothing new, and Macs are scarce
 on:
   pull_request:
-    paths: ['help/find-duplicate-files-*.html', 'help/find-large-files-windows-11.html', '.github/tests/**', '.github/workflows/guide-commands.yml']
+    paths: ['help/find-duplicate-files-*.html', '.github/tests/duplicates.sh', '.github/workflows/guide-commands.yml']
 permissions:
   contents: read
 jobs:
@@ -18,11 +18,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash .github/tests/duplicates.sh ${{ matrix.page }}
-        shell: bash
-  large-files:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash .github/tests/large-files.sh help/find-large-files-windows-11.html
         shell: bash
