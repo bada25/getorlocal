@@ -32,14 +32,16 @@ last() { tail -1 /tmp/command-check.txt; }
 run "$1" command-copy
 run "$1" command-check
 [ "$(last)" = '4 files checked, 0 with a problem' ] || { echo "The check should pass after copying"; exit 1; }
-# One copy damaged without changing its size, one gone
+# One copy damaged without changing its size or date, one gone
 printf 'X' | dd of=/e/Videos/film.mp4 bs=1 seek=29999990 conv=notrunc 2> /dev/null
+touch -r "$d/film.mp4" /e/Videos/film.mp4
 rm "/e/Videos/Trip [2019]/don't delete (1).mov"
 run "$1" command-check
 [ "$(last)" = '4 files checked, 2 with a problem' ] || { echo "The check should find both"; exit 1; }
 grep -qF 'Different: E:\Videos\film.mp4' /tmp/command-check.txt
 grep -qF "Missing: E:\\Videos\\Trip [2019]\\don't delete (1).mov" /tmp/command-check.txt
-# Running the copy again repairs both, as the page says
+# Deleting the damaged copy and copying again repairs both, as the page says
+rm /e/Videos/film.mp4
 run "$1" command-copy
 run "$1" command-check
 [ "$(last)" = '4 files checked, 0 with a problem' ] || { echo "Copying again should repair both"; exit 1; }
