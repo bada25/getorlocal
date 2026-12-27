@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to free up space by moving files to an external drive | Orlocal</title>
-<meta name="description" content="Keep your videos and photos but get the space back: move them to an external drive on Windows, safely and in the right order.">
+<meta name="description" content="Copy a folder to an external drive with one line, then check that every file arrived whole with another. Only then delete the originals. For Windows 10 and 11.">
 <link rel="canonical" href="https://getorlocal.com/help/move-files-to-external-drive-windows.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
 <meta property="og:title" content="How to free up space by moving files to an external drive">
-<meta property="og:description" content="Keep your videos and photos but get the space back: move them to an external drive on Windows, safely and in the right order.">
+<meta property="og:description" content="Copy a folder to an external drive with one line, then check that every file arrived whole with another. Only then delete the originals. For Windows 10 and 11.">
 <meta property="og:url" content="https://getorlocal.com/help/move-files-to-external-drive-windows.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,22 +15,35 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}td code{font-size:13px;overflow-wrap:anywhere}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
 <h1>How to free up space by moving files to an external drive</h1>
 <p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
-<p>When the files taking up space are ones you want to keep, such as videos, photo libraries and finished projects, moving them to an external drive frees the space without losing anything.</p>
+<p>When the files taking up space are ones you want to keep, such as videos and old photos, move them to an external drive. The safe way is always the same: copy, check, and only then delete. The two lines below do the first two parts. Neither one deletes anything.</p>
 <h2>1. Pick what to move</h2>
-<p>Start with the biggest folders you rarely open: Videos, old photo years, finished projects and phone backups. Avoid moving app folders or anything inside <code>C:\Windows</code> or <code>C:\Program Files</code>, because apps stop working when their files move.</p>
-<h2>2. Copy first, then delete</h2>
-<ol><li>Plug in the drive and open it in <b>File Explorer</b>. Check it has enough free space.</li><li>Select the folders on your PC and click <b>Copy</b>, then open the drive and click <b>Paste</b>.</li><li>When the copy finishes, open a few files on the drive to check they work.</li><li>Only then delete the originals from your PC, and empty the Recycle Bin to get the space back.</li></ol>
-<p>Copying first means nothing is lost if the drive is unplugged halfway through.</p>
-<h2>3. Keep one more copy of what matters</h2>
-<p>A single external drive can fail. For photos and videos you can't replace, keep a second copy on another drive or in cloud storage.</p>
-<h2>4. Send new files to the drive</h2>
-<p>Windows can save new content to another drive. Open <b>Start &gt; Settings &gt; System &gt; Storage &gt; Advanced storage settings &gt; Where new content is saved</b> and pick the drive for new music, photos and videos.</p>
-<p class="small">Steps based on Microsoft's guides, <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">Free up drive space in Windows</a> and <a href="https://support.microsoft.com/en-us/help/5000679">Manage drive space with Storage Sense</a>.</p>
+<ul><li><b>Good to move:</b> videos, old photo folders and finished projects you rarely open. Not sure what is big? <a href="find-large-files-windows-11.html">List your largest files</a>.</li><li><b>Leave on the PC:</b> apps, games you play, and anything in <code>C:\Windows</code>, <code>C:\Program Files</code> or <code>AppData</code>. Apps stop working when their files move.</li></ul>
+<h2>2. Check the drive first</h2>
+<p>Plug it in, open <b>This PC</b>, right click the drive and choose <b>Properties</b>. Look at two things:</p>
+<ul><li><b>Free space.</b> It needs more than the folder you are moving.</li><li><b>File system.</b> If it says <b>FAT32</b>, the drive can't hold any file of 4 GB or more, so long videos will fail. <b>exFAT</b> and <b>NTFS</b> don't have that limit. Changing the format erases the drive, so copy anything on it somewhere else first.</li></ul>
+<p>Note the drive's letter. The lines below use <code>E:</code>. Change it if yours is different.</p>
+<h2>3. Copy the folder</h2>
+<ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter. It copies your Videos folder:</li></ol>
+<pre id="command-copy">robocopy "$HOME\Videos" "E:\Videos" /E /XJ /FFT /R:1 /W:1 /NP</pre>
+<p>Robocopy comes with Windows. If the drive is unplugged or the PC goes to sleep halfway, run the same line again: it skips the files that are already there and carries on. Use a new, empty folder name on the drive, because a file with the same name in the same place is replaced.</p>
+<p>For another folder, change <code>Videos</code> in both places, for example to <code>Pictures\2019</code>. Keep the quotation marks, and don't end with a <code>\</code>.</p>
+<h2>4. Check that every file arrived</h2>
+<p>This reads every file on both sides and compares what is inside, not just the names and sizes. Use the same two folders as above:</p>
+<pre id="command-check">$from = "$HOME\Videos"; $to = "E:\Videos"; $bad = 0; $all = Get-ChildItem -LiteralPath $from -Recurse -File -Force; foreach ($f in $all) { $copy = $to + $f.FullName.Substring($from.Length); if (-not (Test-Path -LiteralPath $copy)) { $bad++; "Missing: $copy" } elseif ((Get-FileHash -LiteralPath $f.FullName).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) { $bad++; "Different: $copy" } }; "$(@($all).Count) files checked, $bad with a problem"</pre>
+<p>You want to see <b>0 with a problem</b>, and a number of files that looks right. It takes about as long as the copy did. If a file is <b>Missing</b>, run the copy line again, then check again. If one is <b>Different</b>, first delete that copy on the drive, because the copy line may skip a file that has the same size and date. If it happens more than once, don't trust that drive. If red text appears, a file could not be read, so don't delete anything yet.</p>
+<h2>5. Delete the originals</h2>
+<ol><li>Open two or three files on the drive to see that they play or open.</li><li>Delete the folder's contents on the PC in File Explorer.</li><li>Empty the Recycle Bin. That is when the space comes back.</li><li>Click the eject icon near the clock before you unplug the drive.</li></ol>
+<p>If your Videos or Pictures folder is backed up by OneDrive, deleting files there also deletes them from OneDrive.</p>
+<h2>Keep one more copy of what matters</h2>
+<p>After you delete the originals, the drive holds the only copy, and drives fail. Keep photos and videos you can't replace in a second place, such as another drive or cloud storage.</p>
+<h2>Send new files to the drive</h2>
+<p>For a drive that is always plugged in, open <b>Start &gt; Settings &gt; System &gt; Storage &gt; Advanced storage settings &gt; Where new content is saved</b> and pick the drive for new photos and videos.</p>
+<p class="small">We ran both lines in Windows PowerShell on a Windows test PC, copying made up files to a separate exFAT drive, then damaged one copy and removed another to see that the check finds them. Sources: Microsoft on <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy">robocopy</a> and <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">freeing up space</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
 <p>Orlocal scans your PC and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
 <img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
