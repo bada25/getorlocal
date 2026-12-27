@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find duplicate and similar photos on Windows and Mac, free | Orlocal</title>
+<meta name="description" content="Identical copies, resized copies and bursts need different tools. Free ways to find each kind on Windows 10, Windows 11 and Mac, and how to pick the photo to keep.">
+<link rel="canonical" href="https://getorlocal.com/help/find-duplicate-photos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orlocal">
+<meta property="og:title" content="Find duplicate and similar photos on Windows and Mac, free">
+<meta property="og:description" content="Identical copies, resized copies and bursts need different tools. Free ways to find each kind on Windows 10, Windows 11 and Mac, and how to pick the photo to keep.">
+<meta property="og:url" content="https://getorlocal.com/help/find-duplicate-photos.html">
+<meta property="og:image" content="https://getorlocal.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}</style>
+</head><body><div class="wrap">
+<div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
+<h1>How to find duplicate and similar photos on Windows and Mac</h1>
+<p class="updated">Updated December 2026. For Windows 10 and 11, and macOS 13 (Ventura) and newer.</p>
+<p>Most photo collections hold three kinds of extra pictures, and no single method is best for all of them. Work out which kind you have, then use the free way for it. Copy your photos to a backup drive before you delete any.</p>
+<table><thead><tr><th>Kind</th><th>Example</th><th>How to find it</th></tr></thead><tbody>
+<tr><td>Identical copies</td><td>The same phone import done twice</td><td>Compare what is inside the files</td></tr>
+<tr><td>Same picture, different file</td><td>A copy sent through a chat app, or saved smaller</td><td>Compare how the pictures look</td></tr>
+<tr><td>Almost the same shot</td><td>Five tries at one group photo</td><td>Look at them side by side and choose</td></tr></tbody></table>
+<h2>1. Identical copies on Windows</h2>
+<p>Click <b>Start</b>, type <code>powershell</code>, open <b>Windows PowerShell</b> and paste this line. It only makes a list and deletes nothing.</p>
+<pre id="command">Get-ChildItem -LiteralPath "$HOME\Pictures" -Recurse -File | Where-Object Length -gt 0 | Group-Object Length | Where-Object Count -gt 1 | ForEach-Object Group | Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 | ForEach-Object { $_.Group.Path; "" }</pre>
+<p>Photos with the same contents are printed together, whatever they are called. If your photos are somewhere else, change <code>$HOME\Pictures</code>, for example to <code>D:\Photos</code>. If your Pictures folder is in OneDrive, read the warning below first. Our guide to <a href="find-duplicate-files-windows.html">duplicate files on Windows</a> explains each part of the line.</p>
+<h2>2. Duplicates in the Photos app on a Mac</h2>
+<ol><li>Open <b>Photos</b> and click <b>Duplicates</b> under <b>Utilities</b> in the sidebar. It can take a while to fill in a large library.</li><li>Select the ones you want and click <b>Merge</b>.</li><li>The extra copies wait in <b>Recently Deleted</b> for 30 days, so you can get them back.</li></ol>
+<p>This only covers pictures inside Photos. For photos in ordinary folders, use the line in our guide to <a href="find-duplicate-files-mac.html">duplicate files on a Mac</a>.</p>
+<h2>3. The same picture in different sizes</h2>
+<p>A resized or edited copy is a different file, so the line above misses it. You need an app that compares how pictures look. <a href="https://github.com/qarmin/czkawka">Czkawka</a> is free, open source and works on Windows and Mac. Its newer window is called Krokiet. Its makers say it has no official website, so get it only from that GitHub page.</p>
+<p>Start with the strictest setting and check each group. Apps like this can put two different pictures together, such as two sunsets or two pages of the same document.</p>
+<h2>4. Bursts and retakes</h2>
+<p>No app knows which smile you like best. In File Explorer, choose <b>View &gt; Extra large icons</b> and sort by <b>Date taken</b>, so shots of one moment sit together. On a Mac, select a few in Finder and press the space bar to flip through them.</p>
+<h2>Which photo to keep</h2>
+<ul><li><b>The one with more pixels.</b> On Windows, right click it and open <b>Properties &gt; Details</b>. On a Mac, press Command and I.</li><li><b>The one that still has its date and place.</b> Copies sent through chat apps often lose them.</li><li><b>The original, if you edited it.</b> You can always make the edited one again.</li><li><b>The sharp one.</b> Zoom in on the eyes.</li></ul>
+<h2>Before you delete</h2>
+<ul><li><b>OneDrive, iCloud and other synced folders:</b> deleting a photo there deletes it on your other devices too. Reading photos that are only online also makes your computer download them.</li><li><b>Never open the Photos Library on a Mac to delete files inside it.</b> Use the Photos app, or you can damage the library.</li><li><b>Delete to the Recycle Bin or Trash</b>, look through your photos again, and empty it a few days later. The space comes back only then.</li></ul>
+<h2>Where Orlocal fits</h2>
+<p>Orlocal finds identical photos by what is inside them, and has a separate Similar Photos list for bursts and retakes. It suggests the largest, then the sharpest, and you choose. It compares pictures on your own computer and uploads nothing.</p>
+<p>Its limits: Similar Photos compares only pictures taken within 15 minutes of each other. That keeps unrelated photos apart, but it means a smaller copy saved weeks later can be missed. On Windows it leaves out screenshots, and on a Mac it doesn't look inside the Photos app's library. For resized copies, Czkawka is the better pick.</p>
+<p class="small">We ran the PowerShell line on a Windows test PC with made up files, using the Downloads folder. We make Orlocal and have no connection to Czkawka. Source for the Mac steps: <a href="https://support.apple.com/guide/photos/remove-duplicates-pht5a3157c1d/mac">Apple on duplicates in Photos</a>. Found a mistake? Write to <a href="mailto:support@getorlocal.com">support@getorlocal.com</a>.</p>
+<div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
+<p>Orlocal finds identical photos and videos in your own folders, lists bursts and retakes separately, and suggests which one to keep. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
+<img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
+<p><a class="buy" href="../download/windows/">Download Orlocal free for Windows</a></p>
+<p><a href="../download/mac/">Download for Mac</a></p>
+<p class="small">Scanning and search are free. Cleaning up is $19.99 once, no subscription.</p></div>
+<div class="foot"><a href="../">Home</a><a href="./">Help</a><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy policy</a></div>
+</div>
+<script data-goatcounter="https://orlocal.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
