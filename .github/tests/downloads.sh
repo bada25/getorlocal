@@ -22,4 +22,7 @@ run "$1" command-kinds
 run "$1" command-old
 [ "$(sed -E 's/^ *//; s/  [0-9]{4}-[0-9]{2}-[0-9]{2}  C:.*\\/ /' /tmp/command-old.txt)" = $'3.00 GB photos.zip\n1.00 GB setup.exe' ] || { echo "Wrong old files"; exit 1; }
 [ "$before" = "$(find "$d" -type f | sort)" ] || { echo "Files changed"; exit 1; }
+# A folder that isn't there gives an error, not an empty list
+sed -i 's/Downloads/Moved away/' /tmp/cmd.ps1
+{ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w /tmp/cmd.ps1)" 2>&1 < /dev/null || true; } | grep -q 'Cannot find path' || { echo "A missing folder should say so"; exit 1; }
 echo "Both commands in $1 work"

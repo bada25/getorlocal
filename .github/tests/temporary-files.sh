@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs the command shown in the temporary files guide on made up files, exactly as the page shows it.
-set -euxo pipefail
+set -euo pipefail
 local=$(cygpath -u "$LOCALAPPDATA")
 # The folder PowerShell will see as TEMP
 temp="$local/Temp"; export TEMP="$LOCALAPPDATA\\Temp" TMP="$LOCALAPPDATA\\Temp"
@@ -10,6 +10,7 @@ print(html.unescape(re.search(r'<pre id="command">(.*?)</pre>', open(sys.argv[1]
 P
 run() { timeout 180 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w /tmp/cmd.ps1)" 2>&1 < /dev/null | tr -d '\r' | tee "/tmp/$1.txt"; echo; }
 size() { grep -F "GB  $2" "/tmp/$1.txt" | tr -d ',' | awk '{print $1}'; }
+# Windows.old and Chrome's folder may be missing here. A missing folder must not make it search the whole drive
 run before
 [ "$(grep -c ' GB  ' /tmp/before.txt)" = 8 ] && [ "$(grep -c . /tmp/before.txt)" = 8 ] || { echo "Expected 8 rows and no errors"; exit 1; }
 make() { mkdir -p "$(dirname "$1")"; fsutil.exe file createnew "$(cygpath -w "$1")" "$2" > /dev/null; }

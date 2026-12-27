@@ -23,8 +23,8 @@
 <p>Windows has no button that finds duplicate files, but it can do it with one line you paste. The line below compares what is inside the files, not their names, and only makes a list. It deletes nothing and needs no download.</p>
 <h2>1. List every identical file in a folder</h2>
 <ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter:</li></ol>
-<pre id="command">Get-ChildItem "$HOME\Downloads" -Recurse -File | Where-Object Length -gt 0 | Group-Object Length | Where-Object Count -gt 1 | ForEach-Object Group | Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 | ForEach-Object { $_.Group.Path; "" }</pre>
-<p>Files with the same contents are printed together, with an empty line between groups. If nothing is printed, there are no identical files in that folder. A folder with many big videos can take several minutes, because files of the same size are read from start to end.</p>
+<pre id="command">Get-ChildItem -LiteralPath "$HOME\Downloads" -Recurse -File | Where-Object Length -gt 0 | Group-Object Length | Where-Object Count -gt 1 | ForEach-Object Group | Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 | ForEach-Object { $_.Group.Path; "" }</pre>
+<p>Files with the same contents are printed together, with an empty line between groups. If nothing is printed, there are no identical files in that folder. Red text that says <b>Cannot find path</b> means the folder is somewhere else: open it in File Explorer, click the address bar and copy the address. A folder with many big videos can take several minutes, because files of the same size are read from start to end.</p>
 <h3>To check another folder</h3>
 <p>Change <code>$HOME\Downloads</code> in the line. For example <code>$HOME\Pictures</code>, <code>$HOME\Documents</code> or <code>D:\Photos</code>. Keep the quotation marks.</p>
 <h2>2. What the line does</h2>
