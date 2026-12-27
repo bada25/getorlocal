@@ -23,7 +23,7 @@
 <p>A few big files often take more space than thousands of small ones: videos, disk images, phone backups and games. The line below lists the 25 biggest files in your user folder, biggest first, including files that Windows hides. It only makes a list. It deletes nothing and needs no download.</p>
 <h2>1. List the 25 biggest files</h2>
 <ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter:</li></ol>
-<pre id="command">Get-ChildItem "$HOME" -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 25 | ForEach-Object { "{0,8:N2} GB  {1}" -f ($_.Length / 1GB), $_.FullName }</pre>
+<pre id="command">Get-ChildItem -LiteralPath "$HOME" -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 25 | ForEach-Object { "{0,8:N2} GB  {1}" -f ($_.Length / 1GB), $_.FullName }</pre>
 <p>Each row shows the size and where the file is. It can take a few minutes, and nothing appears until it is done.</p>
 <h3>To check the whole C drive or another drive</h3>
 <p>Change <code>$HOME</code> to <code>C:\</code> or <code>D:\</code> and keep the quotation marks. Folders you aren't allowed to open are skipped.</p>
@@ -42,7 +42,7 @@
 <p>If you never use Hibernate, you can turn it off and Windows removes the file. Right click <b>Command Prompt</b> in Start, choose <b>Run as administrator</b> and type <code>powercfg.exe /hibernate off</code>. This also turns off Fast Startup, so your PC may start a little slower. On a laptop, think twice: Hibernate saves your open work when the battery runs out. To undo it, use <code>powercfg.exe /hibernate on</code>.</p>
 <h2>3. When no single file is big</h2>
 <p>Thousands of small files can fill a drive too. This line adds up each folder in your user folder, so you see which one to open next:</p>
-<pre id="command-folders">Get-ChildItem "$HOME" -Directory -Force -ErrorAction SilentlyContinue | Where-Object LinkType -ne 'Junction' | ForEach-Object { $sum = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; [pscustomobject]@{ Size = $sum; Name = $_.FullName } } | Sort-Object Size -Descending | ForEach-Object { "{0,8:N2} GB  {1}" -f ($_.Size / 1GB), $_.Name }</pre>
+<pre id="command-folders">Get-ChildItem -LiteralPath "$HOME" -Directory -Force -ErrorAction SilentlyContinue | Where-Object LinkType -ne 'Junction' | ForEach-Object { $sum = (Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; [pscustomobject]@{ Size = $sum; Name = $_.FullName } } | Sort-Object Size -Descending | ForEach-Object { "{0,8:N2} GB  {1}" -f ($_.Size / 1GB), $_.Name }</pre>
 <p>To go deeper, change <code>$HOME</code> at the start to a folder from the list, for example <code>$HOME\AppData\Local</code>.</p>
 <h2>4. Why the numbers can look too high</h2>
 <p>Files in OneDrive with a blue cloud icon are only online. They show their full size in both lists but take no space on your PC. Don't delete one to free space, because it also disappears from OneDrive on your other devices.</p>

@@ -23,12 +23,12 @@
 <p>Everything you download stays in Downloads until you remove it: installers, zip files, and files you downloaded twice. First look at what is in there, then remove what you don't need. The lines below only make lists. They delete nothing and need no download.</p>
 <h2>1. See what fills the folder</h2>
 <ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter:</li></ol>
-<pre id="command-kinds">Get-ChildItem "$HOME\Downloads" -Recurse -File | Group-Object Extension | ForEach-Object { [pscustomobject]@{ Kind = $_.Name; Count = $_.Count; Size = ($_.Group | Measure-Object Length -Sum).Sum } } | Sort-Object Size -Descending | ForEach-Object { "{0,8:N2} GB {1,6} files  {2}" -f ($_.Size / 1GB), $_.Count, $_.Kind }</pre>
+<pre id="command-kinds">Get-ChildItem -LiteralPath "$HOME\Downloads" -Recurse -File | Group-Object Extension | ForEach-Object { [pscustomobject]@{ Kind = $_.Name; Count = $_.Count; Size = ($_.Group | Measure-Object Length -Sum).Sum } } | Sort-Object Size -Descending | ForEach-Object { "{0,8:N2} GB {1,6} files  {2}" -f ($_.Size / 1GB), $_.Count, $_.Kind }</pre>
 <p>You get one row for each kind of file, with the most space at the top. If <code>.zip</code> or <code>.exe</code> is near the top, you have an easy win.</p>
 <h2>2. List what has been there for more than 90 days</h2>
-<pre id="command-old">Get-ChildItem "$HOME\Downloads" -Recurse -File | Where-Object CreationTime -lt (Get-Date).AddDays(-90) | Sort-Object Length -Descending | ForEach-Object { "{0,8:N2} GB  {1:yyyy-MM-dd}  {2}" -f ($_.Length / 1GB), $_.CreationTime, $_.FullName }</pre>
+<pre id="command-old">Get-ChildItem -LiteralPath "$HOME\Downloads" -Recurse -File | Where-Object CreationTime -lt (Get-Date).AddDays(-90) | Sort-Object Length -Descending | ForEach-Object { "{0,8:N2} GB  {1:yyyy-MM-dd}  {2}" -f ($_.Length / 1GB), $_.CreationTime, $_.FullName }</pre>
 <p>This shows the size, the day each file was saved there, and where it is, biggest first. Change <code>90</code> to any number of days.</p>
-<p>If either line says it can't find the path, your Downloads folder has been moved. Open Downloads in File Explorer, click the address bar at the top, copy the address and use it instead of <code>$HOME\Downloads</code>.</p>
+<p>If you see red text that says <b>Cannot find path</b>, your Downloads folder has been moved. Open Downloads in File Explorer, click the address bar at the top, copy the address and use it instead of <code>$HOME\Downloads</code>.</p>
 <h2>3. Decide what goes</h2>
 <table><thead><tr><th>Kind</th><th>What to do</th></tr></thead><tbody>
 <tr><td><code>.exe</code> <code>.msi</code></td><td>Installers. The app keeps working without them once it is installed. Keep one only if you can't download it again, such as an old version you paid for. If a program runs straight from Downloads, without installing, move it to another folder instead</td></tr>
