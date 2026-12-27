@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to delete temporary files on Windows 11 | Orlocal</title>
-<meta name="description" content="Remove temporary files safely with Windows Settings, Disk Cleanup and Storage Sense, and know which boxes to leave unticked.">
+<meta name="description" content="See how much space each kind of temporary file takes with one line that deletes nothing, then remove them the safe way. Plus the two boxes to check before you click.">
 <link rel="canonical" href="https://getorlocal.com/help/delete-temporary-files-windows-11.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
 <meta property="og:title" content="How to delete temporary files on Windows 11">
-<meta property="og:description" content="Remove temporary files safely with Windows Settings, Disk Cleanup and Storage Sense, and know which boxes to leave unticked.">
+<meta property="og:description" content="See how much space each kind of temporary file takes with one line that deletes nothing, then remove them the safe way. Plus the two boxes to check before you click.">
 <meta property="og:url" content="https://getorlocal.com/help/delete-temporary-files-windows-11.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,23 +15,36 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}td code{font-size:13px;overflow-wrap:anywhere}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
 <h1>How to delete temporary files on Windows 11</h1>
 <p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
-<p>Windows and your apps leave temporary files behind: update leftovers, caches, crash reports and thumbnails. They are safe to remove, and Windows has its own tools for it.</p>
-<h2>1. Use Temporary files in Settings</h2>
-<ol><li>Open <b>Start &gt; Settings &gt; System &gt; Storage</b>.</li><li>Click <b>Temporary files</b> and wait while Windows measures them.</li><li>Tick the groups you want to remove and click <b>Remove files</b>.</li></ol>
-<p><b>Check before you click.</b> The list can include <b>Downloads</b> and <b>Recycle Bin</b>. Leave Downloads unticked unless you have checked that folder, because it often holds files you still want.</p>
-<h2>2. Or use Disk Cleanup</h2>
-<ol><li>Click Start, type <b>Disk Cleanup</b> and open it.</li><li>Choose the C drive.</li><li>Click <b>Clean up system files</b> to include Windows Update leftovers, then tick what you want and click <b>OK</b>.</li></ol>
-<h2>3. Let Windows do it for you</h2>
-<p>Storage Sense removes temporary files on a schedule. Open <b>Start &gt; Settings &gt; System &gt; Storage</b> and turn <b>Storage Sense</b> on. Click it to choose how often it runs and how long files can stay in the Recycle Bin. It only works on the C drive.</p>
-<p>For other folders, see <a href="which-windows-folders-can-i-delete.html">which Windows folders are safe to delete</a>.</p>
-<h2>Why the drive is still full</h2>
-<p>Temporary files are often only a few gigabytes. When the drive is still full afterwards, the space is usually in your own folders: big videos, extra copies of the same files and old installers in Downloads.</p>
-<p class="small">Steps based on Microsoft's guides, <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">Free up drive space in Windows</a> and <a href="https://support.microsoft.com/en-us/help/5000679">Manage drive space with Storage Sense</a>.</p>
+<p>Windows and your apps leave temporary files behind: update leftovers, caches and crash reports. Removing them is safe if you do it the right way. First see if it is worth your time, because sometimes it is 20 GB and sometimes it is nothing.</p>
+<h2>1. See how much there is</h2>
+<ol><li>Click <b>Start</b>, type <code>powershell</code>, right click <b>Windows PowerShell</b> and choose <b>Run as administrator</b>, so it can also look in Windows' own folders.</li><li>Copy this line, paste it into the window and press Enter. It only measures. It deletes nothing:</li></ol>
+<pre id="command">$places = [ordered]@{ "Your Temp folder" = $env:TEMP; "Windows Temp folder" = "$env:windir\Temp"; "Windows Update downloads" = "$env:windir\SoftwareDistribution\Download"; "Old version of Windows" = "$env:SystemDrive\Windows.old"; "App crash files" = "$env:LOCALAPPDATA\CrashDumps"; "Chrome cache" = "$env:LOCALAPPDATA\Google\Chrome\User Data\*\Cache"; "Edge cache" = "$env:LOCALAPPDATA\Microsoft\Edge\User Data\*\Cache"; "Recycle Bin" = "$env:SystemDrive\`$Recycle.Bin" }; foreach ($name in $places.Keys) { $size = (Get-ChildItem $places[$name] -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; "{0,8:N2} GB  {1}" -f ($size / 1GB), $name }</pre>
+<p>You get one row for each place with its size. If everything is close to 0, temporary files aren't your problem. Skip to <a href="#still-full">why the drive is still full</a>.</p>
+<h2>2. What each one is, and how to clear it</h2>
+<table><thead><tr><th>Row</th><th>How to clear it</th></tr></thead><tbody>
+<tr><td>Your Temp folder, Windows Temp folder</td><td>Settings, step 3 below</td></tr>
+<tr><td>Windows Update downloads</td><td>Settings, step 3 below. Install waiting updates and restart first, so nothing has to be downloaded again</td></tr>
+<tr><td>Old version of Windows</td><td>Windows removes it by itself 10 days after a big upgrade. Removing it sooner can't be undone, and you can't go back to the old version after that</td></tr>
+<tr><td>App crash files</td><td>Reports for people who build apps. Press <b>Windows + R</b>, type <code>%localappdata%\CrashDumps</code>, press Enter and delete what is inside</td></tr>
+<tr><td>Chrome cache, Edge cache</td><td>In the browser press <b>Ctrl + Shift + Delete</b> and tick only <b>Cached images and files</b>. Leave cookies and passwords unticked. It fills up again as you browse, so this helps only for a while</td></tr>
+<tr><td>Recycle Bin</td><td>Look inside, then right click it on the desktop and choose <b>Empty Recycle Bin</b>. This can't be undone</td></tr></tbody></table>
+<h2>3. Remove them in Settings</h2>
+<ol><li>Open <b>Start &gt; Settings &gt; System &gt; Storage</b>.</li><li>Click <b>Temporary files</b> and wait while Windows measures them.</li><li>Tick what you want to remove and click <b>Remove files</b>.</li></ol>
+<p><b>Check two boxes before you click.</b> The list can include <b>Downloads</b> and <b>Recycle Bin</b>. Those are your own files. Leave Downloads unticked unless you have <a href="clean-up-downloads-folder.html">gone through that folder</a>.</p>
+<h2>4. Or use Disk Cleanup</h2>
+<p>The older tool is still there. Click Start, type <b>Disk Cleanup</b>, open it and choose the C drive. Click <b>Clean up system files</b> to include Windows Update leftovers, tick what you want and click <b>OK</b>. The same warning about Downloads and Recycle Bin applies.</p>
+<h2>5. Let Windows do it for you</h2>
+<p>Storage Sense removes temporary files on the C drive when space runs low, or as often as you choose. Turn on <b>Storage Sense</b> in <b>Settings &gt; System &gt; Storage</b> and click it to set how often it runs and how long files stay in the Recycle Bin.</p>
+<h2>What not to delete by hand</h2>
+<ul><li><b>Anything else in</b> <code>C:\Windows</code>, such as WinSxS or Installer. See <a href="which-windows-folders-can-i-delete.html">which Windows folders are safe to delete</a>.</li><li><b>The whole AppData folder.</b> It holds your app settings, saved games and browser profiles.</li></ul>
+<h2 id="still-full">Why the drive is still full</h2>
+<p>Temporary files come back, and they are often only a few gigabytes. The rest is usually in your own folders: <a href="find-large-files-windows-11.html">big videos and other large files</a>, <a href="find-duplicate-files-windows.html">extra copies of the same file</a> and old installers in Downloads. For a full walk through, see <a href="c-drive-full-windows-11.html">what to do when the C drive is full</a>.</p>
+<p class="small">We ran the line in Windows PowerShell on a Windows test PC with made up files. Steps based on Microsoft's guides, <a href="https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32">Free up drive space in Windows</a>, <a href="https://support.microsoft.com/en-us/help/5000679">Manage drive space with Storage Sense</a> and <a href="https://support.microsoft.com/en-us/windows/delete-your-previous-version-of-windows-f8b26680-e083-c710-b757-7567d69dbb74">Delete your previous version of Windows</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
 <p>Orlocal scans your PC and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
 <img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">
