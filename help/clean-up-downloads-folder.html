@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to clean up your Downloads folder on Windows | Orlocal</title>
-<meta name="description" content="The Downloads folder is often the biggest waste of space on a PC. Here is what is safe to delete: old installers, opened zip files and repeat downloads.">
+<meta name="description" content="See what fills your Downloads folder by kind of file, then list everything older than 90 days. Two lines to paste, nothing gets deleted. Plus what is safe to remove.">
 <link rel="canonical" href="https://getorlocal.com/help/clean-up-downloads-folder.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orlocal">
 <meta property="og:title" content="How to clean up your Downloads folder on Windows">
-<meta property="og:description" content="The Downloads folder is often the biggest waste of space on a PC. Here is what is safe to delete: old installers, opened zip files and repeat downloads.">
+<meta property="og:description" content="See what fills your Downloads folder by kind of file, then list everything older than 90 days. Two lines to paste, nothing gets deleted. Plus what is safe to remove.">
 <meta property="og:url" content="https://getorlocal.com/help/clean-up-downloads-folder.html">
 <meta property="og:image" content="https://getorlocal.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,18 +15,34 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../page.css">
-<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}</style>
+<style>.cta{background:#111113;border:1px solid #2C2C2E;border-radius:16px;padding:20px 22px;margin:36px 0 0}.cta .buy{display:inline-block;margin-top:4px}.small{font-size:13px;color:#8E8E93}code{background:#1C1C1E;border-radius:6px;padding:2px 6px;color:#FFF;font-size:14px}pre{background:#111113;border:1px solid #2C2C2E;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;color:#FFF;white-space:pre-wrap;word-break:break-word;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #2C2C2E}th{color:#FFF}td code{font-size:13px;overflow-wrap:anywhere}</style>
 </head><body><div class="wrap">
 <div class="top"><a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#000"/><circle cx="15" cy="15" r="9" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="15" cy="15" r="2.6" fill="#FFF"/></svg>Orlocal</a><a class="buy" href="../download/windows/">Download free</a></div>
 <h1>How to clean up your Downloads folder on Windows</h1>
 <p class="updated">Updated December 2026. Works on Windows 10 and 11.</p>
-<p>Downloads is where most wasted space hides. Every app installer, every zip file and every file you downloaded twice stays there until you remove it.</p>
-<h2>What is usually safe to remove</h2>
-<ul><li><b>App installers</b> (<code>.exe</code> and <code>.msi</code>). Once an app is installed, its installer is no longer needed. You can always download the latest one again.</li><li><b>Zip files you already opened.</b> If the unzipped folder is next to it, the zip is an extra copy. <a href="delete-zip-files-after-opening.html">How to check</a>.</li><li><b>Repeat downloads</b>, the files ending in <code>(1)</code> or <code>(2)</code>.</li></ul>
-<h2>How to find them</h2>
-<ol><li>Open <b>File Explorer</b> and click <b>Downloads</b>.</li><li>Click <b>View &gt; Details</b>, then right click an empty spot and choose <b>Sort by &gt; Type</b>. Installers and zip files now sit together.</li><li>Select the ones you don't need and press <b>Delete</b>. They go to the Recycle Bin, so you can still restore them.</li><li>Empty the Recycle Bin when you're sure, to get the space back.</li></ol>
+<p>Everything you download stays in Downloads until you remove it: installers, zip files, and files you downloaded twice. First look at what is in there, then remove what you don't need. The lines below only make lists. They delete nothing and need no download.</p>
+<h2>1. See what fills the folder</h2>
+<ol><li>Click <b>Start</b>, type <code>powershell</code> and open <b>Windows PowerShell</b>. You don't need to run it as administrator.</li><li>Copy this line, paste it into the window and press Enter:</li></ol>
+<pre id="command-kinds">Get-ChildItem "$HOME\Downloads" -Recurse -File | Group-Object Extension | ForEach-Object { [pscustomobject]@{ Kind = $_.Name; Count = $_.Count; Size = ($_.Group | Measure-Object Length -Sum).Sum } } | Sort-Object Size -Descending | ForEach-Object { "{0,8:N2} GB {1,6} files  {2}" -f ($_.Size / 1GB), $_.Count, $_.Kind }</pre>
+<p>You get one row for each kind of file, with the most space at the top. If <code>.zip</code> or <code>.exe</code> is near the top, you have an easy win.</p>
+<h2>2. List what has been there for more than 90 days</h2>
+<pre id="command-old">Get-ChildItem "$HOME\Downloads" -Recurse -File | Where-Object CreationTime -lt (Get-Date).AddDays(-90) | Sort-Object Length -Descending | ForEach-Object { "{0,8:N2} GB  {1:yyyy-MM-dd}  {2}" -f ($_.Length / 1GB), $_.CreationTime, $_.FullName }</pre>
+<p>This shows the size, the day each file was saved there, and where it is, biggest first. Change <code>90</code> to any number of days.</p>
+<p>If either line says it can't find the path, your Downloads folder has been moved. Open Downloads in File Explorer, click the address bar at the top, copy the address and use it instead of <code>$HOME\Downloads</code>.</p>
+<h2>3. Decide what goes</h2>
+<table><thead><tr><th>Kind</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>.exe</code> <code>.msi</code></td><td>Installers. The app keeps working without them once it is installed. Keep one only if you can't download it again, such as an old version you paid for. If a program runs straight from Downloads, without installing, move it to another folder instead</td></tr>
+<tr><td><code>.zip</code> <code>.rar</code> <code>.7z</code></td><td>Delete after you have unpacked them. <a href="delete-zip-files-after-opening.html">How to check first</a></td></tr>
+<tr><td><code>.iso</code></td><td>Disk images, often several GB. Delete when you are done with the setup they were for</td></tr>
+<tr><td><code>.crdownload</code> <code>.part</code></td><td>Downloads that never finished in Chrome, Edge or Firefox. Delete them if nothing is downloading now</td></tr>
+<tr><td>Names ending in <code>(1)</code> or <code>(2)</code></td><td>Usually the same file downloaded again. <a href="find-duplicate-files-windows.html">List the identical ones</a> before you delete</td></tr>
+<tr><td>Photos, documents, bills, tickets</td><td>Move the ones you want to keep to Pictures or Documents. OneDrive's folder backup can cover those two, but not Downloads</td></tr></tbody></table>
+<h2>4. Delete them</h2>
+<ol><li>Open <b>File Explorer</b> and click <b>Downloads</b>.</li><li>Right click an empty spot and choose <b>Sort by &gt; Type</b>. Installers and zip files now sit together. If files are split up by date, choose <b>Group by &gt; (None)</b> first.</li><li>Click the first one, hold <b>Shift</b> and click the last one. Hold <b>Ctrl</b> and click any you want to leave out.</li><li>Press <b>Delete</b>. They go to the Recycle Bin, so you can still put them back.</li><li>Use your PC for a few days, then empty the Recycle Bin. That is when the space comes back.</li></ol>
 <h2>Keep it clean</h2>
-<p>Windows can clear Downloads for you on a schedule. Open <b>Start &gt; Settings &gt; System &gt; Storage &gt; Storage Sense</b> and choose how long files can sit in Downloads before they are removed. Only turn this on if you never keep important files there.</p>
+<p>Windows can do this for you. Open <b>Start &gt; Settings &gt; System &gt; Storage &gt; Storage Sense</b> and look for <b>Delete files in my Downloads folder if they haven't been opened for more than</b>. Only choose a time if you never keep anything important in Downloads, because Windows won't ask you about each file.</p>
+<p>Another way is to have your browser ask where to save each file, so the ones you want to keep land in the right folder. In Chrome and Edge the switch is in <b>Settings &gt; Downloads</b>.</p>
+<p class="small">We ran both lines in Windows PowerShell on a Windows test PC with made up files, old and new. Sources: Microsoft on <a href="https://support.microsoft.com/en-us/help/5000679">Storage Sense</a> and <a href="https://support.microsoft.com/en-us/onedrive/back-up-your-folders-with-onedrive">OneDrive folder backup</a>. Downloads wasn't the problem? <a href="find-large-files-windows-11.html">Find the largest files on the whole PC</a>.</p>
 <div class="cta"><h2 style="margin-top:0">The faster way: a free scan</h2>
 <p>Orlocal scans your PC and shows what is taking up space in one list: extra copies, old installers, zip files, big videos and app caches. You review everything before anything moves, and removed files can be restored for 30 days. Orlocal never connects to the internet.</p>
 <img src="../img/orlocal-home.jpg" alt="Orlocal on Windows showing free space, old installers, extra copies and zip files" width="1350" height="570" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #2C2C2E;margin:0 0 16px">

@@ -1,0 +1,20 @@
+name: Commands in the Windows guides work
+on:
+  pull_request:
+    paths: ['help/find-large-files-windows-11.html', 'help/clean-up-downloads-folder.html', '.github/tests/large-files.sh', '.github/tests/downloads.sh', '.github/workflows/windows-guide-commands.yml']
+permissions:
+  contents: read
+jobs:
+  guide:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { test: large-files, page: help/find-large-files-windows-11.html }
+          - { test: downloads, page: help/clean-up-downloads-folder.html }
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/tests/${{ matrix.test }}.sh ${{ matrix.page }}
+        shell: bash
