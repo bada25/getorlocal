@@ -1,13 +1,14 @@
 #!/bin/bash
 # Runs the command shown in the temporary files guide on made up files, exactly as the page shows it.
-set -euo pipefail
+set -euxo pipefail
 local=$(cygpath -u "$LOCALAPPDATA")
-temp=$(cygpath -u "$(powershell.exe -NoProfile -Command '$env:TEMP' | tr -d '\r')")
+# The folder PowerShell will see as TEMP
+temp="$local/Temp"; export TEMP="$LOCALAPPDATA\\Temp" TMP="$LOCALAPPDATA\\Temp"
 python3 - "$1" > /tmp/cmd.ps1 <<'P'
 import html, re, sys
 print(html.unescape(re.search(r'<pre id="command">(.*?)</pre>', open(sys.argv[1], encoding="utf-8").read(), re.S).group(1)))
 P
-run() { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w /tmp/cmd.ps1)" 2>&1 | tr -d '\r' | tee "/tmp/$1.txt"; echo; }
+run() { timeout 180 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w /tmp/cmd.ps1)" 2>&1 < /dev/null | tr -d '\r' | tee "/tmp/$1.txt"; echo; }
 size() { grep -F "GB  $2" "/tmp/$1.txt" | tr -d ',' | awk '{print $1}'; }
 run before
 [ "$(grep -c ' GB  ' /tmp/before.txt)" = 8 ] && [ "$(grep -c . /tmp/before.txt)" = 8 ] || { echo "Expected 8 rows and no errors"; exit 1; }
