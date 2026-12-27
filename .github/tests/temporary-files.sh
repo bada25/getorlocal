@@ -13,8 +13,8 @@ size() { grep -F "GB  $2" "/tmp/$1.txt" | tr -d ',' | awk '{print $1}'; }
 # Windows.old and Chrome's folder may be missing here. A missing folder must not make it search the whole drive
 run before
 [ "$(grep -c ' GB  ' /tmp/before.txt)" = 8 ] && [ "$(grep -c . /tmp/before.txt)" = 8 ] || { echo "Expected 8 rows and no errors"; exit 1; }
-make() { mkdir -p "$(dirname "$1")"; fsutil.exe file createnew "$(cygpath -w "$1")" "$2" > /dev/null; }
-G=1073741824
+make() { mkdir -p "$(dirname "$1")"; fsutil.exe file createnew "$(cygpath -w "$1")" "$2"; }
+G=268435456 # 0.25 GB
 bin='/c/$Recycle.Bin/orlocal test'
 make "$temp/orlocal test/a.tmp" $G
 make "/c/Windows/Temp/orlocal test/a.tmp" $((2 * G))
@@ -27,7 +27,7 @@ make "$bin/a.bin" $((8 * G))
 run after
 n=1
 for name in "Your Temp folder" "Windows Temp folder" "Windows Update downloads" "Old version of Windows" "App crash files" "Chrome cache" "Edge cache" "Recycle Bin"; do
-  awk -v a="$(size after "$name")" -v b="$(size before "$name")" -v n=$n 'BEGIN { d = a - b - n; exit !(d > -0.1 && d < 0.1) }' || { echo "$name should have grown by $n GB"; exit 1; }
+  awk -v a="$(size after "$name")" -v b="$(size before "$name")" -v n=$n 'BEGIN { d = a - b - n / 4; exit !(d > -0.05 && d < 0.05) }' || { echo "$name should have grown by $n times 0.25 GB"; exit 1; }
   n=$((n + 1))
 done
 for f in "$temp/orlocal test/a.tmp" "/c/Windows/Temp/orlocal test/a.tmp" "$bin/a.bin"; do [ -f "$f" ] || { echo "It deleted $f"; exit 1; }; done
